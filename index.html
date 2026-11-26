@@ -1,14 +1,9 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="문헌정보학과 학생을 위한 도서관 봉사 시뮬레이션 게임 · 한국십진분류법(KDC)으로 책을 정리하고 이용자에게 책을 추천해요.">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>북트럭 봉사단</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-</head>
-<body>
 <style>
 /* Layout: 위 HUD + 사서쌤 한마디 → 장면(데스크: 이용자·카운터·입력 / 도서관: 서가 통로) → 아래 고정 아이콘 내비 */
 :root{
@@ -343,7 +338,43 @@ button,input{font:inherit}
 .rtrash{background:none;border:0;padding:0;width:30px;height:30px;cursor:pointer}
 .rtrash svg{width:100%;height:100%}
 .rbook:hover,.rtrash:hover{transform:translateY(-2px)}
+.rseat{position:relative}
+.trouble{position:absolute;left:50%;top:-6px;transform:translateX(-50%);z-index:3;white-space:nowrap;background:#fff3c4;color:var(--ink);border:2px solid var(--stamp);border-radius:12px;padding:2px 9px;font-size:12px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.3);animation:nudge 1.2s ease-in-out infinite}
+.trouble.complained{background:#ffd9cf}
+@keyframes nudge{50%{transform:translateX(-50%) translateY(-3px)}}
+.rseat.run svg{animation:runbob .45s ease-in-out infinite alternate}
+@keyframes runbob{from{transform:translateX(-14px) rotate(-6deg)}to{transform:translateX(14px) rotate(6deg)}}
+.rseat.noise svg,.rseat.food svg{animation:wiggle 1s ease-in-out infinite}
+@keyframes wiggle{50%{transform:rotate(-3deg)}}
+.optlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.optlist .btn{text-align:left;font-family:var(--f-body);font-size:15px;line-height:1.45;padding:10px 12px}
+.chips .opt{text-align:left;font-size:14px;line-height:1.45;padding:8px 12px;border-radius:10px;flex:1 1 100%}
+.pcpane .cmp-open{color:#ffb4a2}
 .rr-empty{font-size:11px;color:rgba(242,234,216,.55)}
+
+/* ---------- library network ---------- */
+.livetabs{display:flex;gap:6px;flex-wrap:wrap}
+.livetabs button{background:var(--wall-deep);color:var(--paper);border:1px solid rgba(212,169,74,.35);border-radius:16px;padding:6px 14px;cursor:pointer;font-family:var(--f-display);font-size:15px}
+.livetabs button.on{background:var(--brass);color:var(--ink)}
+.net{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:800px){.net{grid-template-columns:minmax(0,1fr)}}
+.lcard .btn.ghost{color:var(--ink);border-color:rgba(42,36,29,.35)}
+.net .lcard h3{font-family:var(--f-display);font-weight:400;font-size:18px;margin:0}
+.net .lp b{color:var(--ink)}
+.net .partner{border:1px solid #d9cfb9;border-radius:8px;padding:10px;background:var(--label);display:flex;flex-direction:column;gap:6px}
+.net .partner .nm{font-family:var(--f-display);font-size:17px}
+.net .acts{display:flex;gap:6px;flex-wrap:wrap}
+.net .acts .btn{padding:5px 10px;font-size:13px}
+.net .msg{border-bottom:1px dashed #d9cfb9;padding:6px 0;font-size:14px;line-height:1.55}
+.net .msg .from{font-family:var(--f-display);font-size:14px}
+.net .msg .when{font-size:11px;color:var(--muted);margin-left:6px}
+.net .msg.unread .from::after{content:" ● 새 쪽지";color:var(--stamp);font-size:11px}
+.net .msg p{margin:2px 0 0;white-space:pre-wrap;word-break:break-word}
+.net .st-wait{color:#9a7a1f}.net .st-ok{color:#3f7d44}.net .st-no{color:var(--stamp)}
+.net .netmsg{font-size:13px;color:var(--stamp);min-height:1.2em}
+.net .netmsg.good{color:#3f7d44}
+.net .off{background:rgba(196,68,43,.12);border-left:4px solid var(--stamp);padding:8px 10px;border-radius:4px;font-size:14px;line-height:1.55;color:var(--ink)}
+.cover-err{color:#ffb4a2;font-size:13px;min-height:1.3em;margin:-6px 0 0}
 
 /* ---------- cover ---------- */
 .cover{position:fixed;inset:0;z-index:95;overflow-y:auto;background:radial-gradient(ellipse at 50% 30%,#2a4a3d,#122219 70%);display:flex;align-items:center;justify-content:center;
@@ -407,6 +438,7 @@ button,input{font:inherit}
 .foot{font-size:12px;opacity:.6;line-height:1.6;max-width:75ch;margin:6px 0 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+</head><body>
 
 <div class="app">
   <header class="hud">
@@ -466,6 +498,7 @@ button,input{font:inherit}
       </div>
       <div class="pcpane" id="pcOverdue" hidden></div>
       <div class="pcpane" id="pcIll" hidden></div>
+      <div class="pcpane" id="pcCmp" hidden></div>
     </aside>
   </section>
 
@@ -489,9 +522,11 @@ button,input{font:inherit}
   <!-- LIVE -->
   <section id="liveScene" class="live" hidden>
     <div class="live-head">
-      <h2>같이 하기 · 실시간 책 추천</h2>
+      <h2>같이 하기</h2>
+      <div class="livetabs" id="liveTabs"></div>
       <p id="liveStatus">연결하는 중…</p>
     </div>
+    <div id="netPanel" class="net" hidden></div>
     <div id="lobby" class="lobby">
       <div class="lcard"><b class="lsec" style="color:var(--ink)">내 별명</b>
         <div class="lform"><input id="nick" maxlength="12" placeholder="방에서 보일 별명 (선택)" autocomplete="off"></div></div>
@@ -591,6 +626,7 @@ button,input{font:inherit}
     <h1 class="cover-title">북트럭 <span>봉사단</span></h1>
     <p class="cover-sub">반납된 책을 한국십진분류법 순서대로 꽂고, 이용자에게 딱 맞는 책을 찾아 주는 도서관의 하루</p>
     <label class="cover-name" for="libNameIn">우리 도서관 이름<input id="libNameIn" maxlength="14" autocomplete="off" placeholder="예: 햇살 도서관"></label>
+    <p class="cover-err" id="coverErr" role="alert"></p>
     <div class="cover-btns"><button class="btn" data-act="coverContinue" id="contBtn" disabled>이어하기</button><button class="btn ghost" data-act="coverNew" id="newBtn">처음부터</button></div>
     <p class="cover-save" id="saveInfo">저장된 기록을 확인하는 중…</p>
   </div>
@@ -968,11 +1004,11 @@ let S,actx=null,muted=false,toastT=null;
 function newGame(){
   const ids=shuffle(BOOKS.map(b=>b.id)),need=40;
   S={day:0,score:0,patience:5,streak:0,best:0,shelves:Array.from({length:11},()=>[]),mustClear:false,out:ids.slice(0,need),truck:[],scene:'desk',aisle:8,sel:null,
-     cust:null,served:0,used:{rec:[],riddle:[],class:[],ill:[]},loans:{},ill:{inc:[],out:[]},pcTab:'search',od:null,rr:null,stats:{ok:0,bad:0,stars:0,cust:0,helped:0},dayStart:null,over:false,ending:false,modal:null,flash:null,opacCls:8};
+     cust:null,served:0,used:{rec:[],riddle:[],class:[],ill:[]},loans:{},ill:{inc:[],out:[]},pcTab:'search',od:null,rr:null,stats:{ok:0,bad:0,stars:0,cust:0,helped:0,calm:0},net:newNet(),dayStart:null,over:false,ending:false,modal:null,flash:null,opacCls:8};
   ids.slice(need).forEach(id=>S.shelves[B(id).main].push(id));
   S.out.forEach(id=>{S.loans[id]={who:maskName(),due:Math.floor(Math.random()*18)-5};});
   S.vol={list:[],next:Date.now()+40000+Math.random()*40000};
-  S.rr={desks:Array.from({length:6},()=>({reader:null,left:[],trash:[]})),next:Date.now()+2500,cleaned:0,dirty:true,warned:false};
+  S.rr={desks:Array.from({length:6},()=>({reader:null,left:[],trash:[]})),next:Date.now()+2500,cleaned:0,dirty:true,warned:false,complaints:[]};
   S.shelves.forEach(sh=>sh.sort((a,b)=>cmp(B(a),B(b))));
 }
 function startDay(i){
@@ -1008,8 +1044,11 @@ function nextCustomer(){
   const D=DAYS[S.day];if(S.cust||S.mustClear||S.served>=D.n||S.over)return;
   let type=D.types[S.served],c;const shelved=S.shelves.flat();
   const illPool=ILL_BOOKS().filter(x=>!S.used.ill.includes(x.t)),rr=Math.random();
-  if(S.served>0&&rr<.22)type='loan';else if(S.served>0&&rr<.36&&illPool.length)type='ill';
-  if(type==='ill'){const x=rand(illPool);S.used.ill.push(x.t);
+  if(S.served>0&&rr<.2)type='loan';else if(S.served>0&&rr<.32&&illPool.length)type='ill';else if(S.served>0&&rr<.44)type='rude';
+  if(type==='rude'){let pool=RUDE.map((x,i)=>i).filter(i=>!(S.used.rude||[]).includes(i));if(!pool.length)pool=RUDE.map((x,i)=>i);const k=rand(pool);(S.used.rude=S.used.rude||[]).push(k);
+    c={type,who:rand(['이용자','중년 이용자','대학생 이용자','어르신 이용자']),data:RUDE[k],say:RUDE[k].ask,order:shuffle([0,1,2])};
+    libSay('이용자분이 화가 많이 나셨네. 감정적으로 대하지 말고, 규정을 지키면서 정중하게 응대하렴.');}
+  else if(type==='ill'){const x=rand(illPool);S.used.ill.push(x.t);
     c={type,who:rand(NAMES_FIND),data:x,say:`『${x.t}』(${x.a}) 빌리고 싶은데, 여기 있나요?`};
     libSay('우리 도서관에 있는 책인지 업무 PC로 먼저 확인해 보렴. 없으면 <b>상호대차</b>로 다른 도서관에서 빌려 올 수 있어.');}
   else if(type==='loan'){const n=1+Math.floor(Math.random()*3),ids=pickLoan(shelved,n);
@@ -1021,7 +1060,7 @@ function nextCustomer(){
     c={type,who:rand(NAMES_FIND),data:b,say:b.q};libSay('제목이 기억 안 나시나 봐. 어떤 책인지 맞혀서 <b>제목</b>을 입력해 드리렴. 막히면 자료 검색 PC를 써도 돼.');}
   else{const pool=CQS.map((q,i)=>i).filter(i=>!S.used.class.includes(i));const i=rand(pool.length?pool:CQS.map((q,i)=>i));S.used.class.push(i);const q=CQS[i];
     c={type,who:rand(NAMES_FIND),data:q,say:q.ask};libSay('위치를 물으시네. <b>분류번호</b>를 숫자로 알려 드리렴.');}
-  c.look=lookFor(c.who);c.mood='neutral';c.tries=0;c.entering=true;c.chips=[];S.cust=c;
+  c.look=lookFor(c.who);c.mood=c.type==='rude'?'angry':'neutral';c.tries=0;c.entering=true;c.chips=[];S.cust=c;
   sfx('bell');$('#answer').value='';render();
   setTimeout(()=>{if(S.cust)S.cust.entering=false;},800);
   if(window.matchMedia('(min-width: 901px)').matches)setTimeout(()=>$('#answer').focus({preventScroll:true}),300);
@@ -1122,10 +1161,12 @@ function odSend(){
 }
 function renderPC(){
   const od=overdueList(),illOpen=S.ill.inc.filter(r=>!r.sent).length;
-  $('#pcTabs').innerHTML=[['search','자료 검색'],['overdue',`연체 관리${od.filter(x=>!x.msg).length?' '+od.filter(x=>!x.msg).length:''}`],['ill',`상호대차${illOpen?' '+illOpen:''}`]]
+  $('#pcTabs').innerHTML=[['search','자료 검색'],['overdue',`연체 관리${od.filter(x=>!x.msg).length?' '+od.filter(x=>!x.msg).length:''}`],['ill',`상호대차${illOpen?' '+illOpen:''}`],['cmp',`민원${(S.rr.complaints||[]).filter(c=>c.status==='open').length?' '+S.rr.complaints.filter(c=>c.status==='open').length:''}`]]
     .map(([k,t])=>`<button class="${S.pcTab===k?'on':''}" data-act="pcTab" data-t="${k}">${t}</button>`).join('');
   const pb=$('#pcBadge');if(pb)pb.textContent=(od.filter(x=>!x.msg).length+illOpen)?`(${od.filter(x=>!x.msg).length+illOpen})`:'';
-  $('#pcSearch').style.display=S.pcTab==='search'?'contents':'none';$('#pcOverdue').hidden=S.pcTab!=='overdue';$('#pcIll').hidden=S.pcTab!=='ill';
+  $('#pcSearch').style.display=S.pcTab==='search'?'contents':'none';$('#pcOverdue').hidden=S.pcTab!=='overdue';$('#pcIll').hidden=S.pcTab!=='ill';$('#pcCmp').hidden=S.pcTab!=='cmp';
+  if(S.pcTab==='cmp'){const L=(S.rr.complaints||[]).slice().reverse().slice(0,12),lab={open:'<span class="cmp-open">처리 전</span>',done:'<span class="ok">해결</span>',bad:'<span class="late">응대가 아쉬웠음</span>',missed:'<span class="late">해결 못 함</span>'};
+    $('#pcCmp').innerHTML=`<h4>열람실 민원</h4>`+(L.length?L.map(c=>`<div class="row"><b>${c.desk+1}번 책상 · ${esc(TROUBLE[c.type].cmp)}</b><span>${lab[c.status]||''} · ${ago(c.t)}</span>${c.status==='open'?'<button class="mini" data-act="goRead">열람실로 가기</button>':''}</div>`).join(''):'<div>들어온 민원이 없어요.</div>');}
   if(S.pcTab==='overdue')keepInputs($('#pcOverdue'),()=>{
     const cur=od.find(x=>x.id===S.od);
     $('#pcOverdue').innerHTML=`<div>반납 기한이 지난 책 <b class="late">${od.length}권</b> · 오늘은 ${S.day+1}일차예요.</div>`+
@@ -1183,7 +1224,7 @@ function checkDayEnd(){const D=DAYS[S.day];
   if(!S.cust&&!S.truck.length&&S.served>=D.n&&!S.over&&!S.ending){S.ending=true;setTimeout(dayEnd,900);}}
 function tallyHTML(from){const s=S.stats,d=k=>s[k]-(from?from[k]:0),avg=d('cust')?(d('stars')/d('cust')).toFixed(1):'0';
   return `<div class="tally"><div><span>응대한 이용자</span><b>${d('cust')}명</b></div><div><span>평균 만족도</span><b>★ ${avg}</b></div>
-  <div><span>바르게 꽂은 책</span><b>${d('ok')}권</b></div><div><span>잘못 꽂은 횟수</span><b>${d('bad')}번</b></div><div><span>대학생 봉사자 도움</span><b>${d('helped')||0}번</b></div>
+  <div><span>바르게 꽂은 책</span><b>${d('ok')}권</b></div><div><span>잘못 꽂은 횟수</span><b>${d('bad')}번</b></div><div><span>해결한 민원</span><b>${d('calm')||0}건</b></div><div><span>대학생 봉사자 도움</span><b>${d('helped')||0}번</b></div>
   <div><span>${from?'오늘 얻은 점수':'최종 점수'}</span><b>${from?S.score-from.score:S.score}점</b></div></div>`;}
 function dayEnd(){const D=DAYS[S.day],last=S.day===DAYS.length-1;
   showModal(`<div class="eyebrow">${S.day+1}일차 · ${D.title}</div><h2>오늘 봉사 끝!</h2><p>사서쌤이 봉사 확인서에 도장을 찍어 주셨어요.</p>${tallyHTML(S.dayStart)}
@@ -1203,6 +1244,7 @@ function introHTML(){return `<div class="eyebrow">도서관 봉사 활동 · 4�
     <li><b>책 찾기</b>: 제목이 기억 안 나는 이용자의 설명을 듣고 그 책 제목을 맞혀요.</li>
     <li><b>위치 질문</b>: 분류번호를 숫자로 알려 드려요(예: <code>813</code>).</li></ul></li>
   <li>모르는 책은 <b>자료 검색 PC</b>로 서명·저자를 검색하거나 분류별 목록을 볼 수 있어요.</li>
+  <li><b>민원·진상 응대</b>: 열람실에서 통화하거나 음식을 먹거나 뛰어다니는 이용자가 있으면 민원이 들어와요. 오래 두면 사서쌤이 화가 나요. 데스크에서 억지를 부리는 이용자도 정중하게 응대해요.</li>
   <li><b>대학생 봉사자</b>: 가끔 대학생 봉사자가 와요(많을 때 4명). 1~2분 동안 북트럭 책을 제자리에 꽂고, 열람실 쓰레기와 두고 간 책도 정리해 줘요.</li>
   <li><b>열람실</b>: 이용자들이 책을 읽고 가요. 두고 간 책은 북트럭에 담고, 쓰레기는 치워요. 집중에 좋은 피아노 음악이 흘러요.</li>
   <li><b>업무 PC</b>: 연체된 이용자에게 정중한 반납 안내 문자를 보내고, 다른 도서관과 <b>상호대차</b>로 책을 주고받아요.</li>
@@ -1256,18 +1298,21 @@ function renderDesk(){
   const active=c&&!c.leaving&&!c.loan,L=c&&!c.leaving&&c.loan;
   $('#task').innerHTML=!c?'이용자가 오면 여기에 답을 입력해요.':c.leaving?'응대 완료!':
     L?`대출 요청 ${L.got.length}/${L.ids.length}권 · ${L.got.length<L.ids.length?'아래 <b>도서관</b> 아이콘을 눌러 서가에서 책을 찾아 오세요.':'다 찾았어요! <b>대출 처리</b>를 누르세요.'}<div class="loanlist">${loanChips(L)}</div>`:
+    c.type==='rude'?'이용자가 화가 났어요. 어떻게 응대할지 아래에서 <b>골라요</b>.':
     c.type==='class'?'분류번호를 숫자로 입력하고 <b>Enter</b>를 누르세요. (예: 813)':
     c.type==='ill'?'이용자가 찾는 책이 우리 도서관에 있는지 확인하고, 없으면 도서관을 골라 <b>상호대차 신청</b>을 눌러요.':
     c.type==='riddle'?'이용자가 찾는 책의 <b>제목</b>을 입력하고 <b>Enter</b>를 누르세요.':'취향에 맞는 책의 <b>제목</b>을 입력하고 <b>Enter</b>를 누르세요.';
   inp.disabled=!active;$('#submitBtn').disabled=!active;
   inp.placeholder=c&&c.type==='class'?'분류번호 (예: 800)':'책 제목을 입력하세요';
   $('#moreBtn').hidden=!(active&&c.type==='rec'&&!c.asked);
-  $('#giveBtn').hidden=!active;
+  $('#giveBtn').hidden=!active||c.type==='rude';
+  document.querySelector('.inrow').hidden=!!(active&&c.type==='rude');
   $('#illBox').hidden=!(active&&(c.type==='ill'||c.type==='riddle'));
   const lb=$('#loanBtn');lb.hidden=!L;lb.disabled=!L||L.got.length<L.ids.length;
   const nb=$('#nextBtn');nb.hidden=!!c||S.served>=D.n;nb.disabled=!!S.mustClear;
   nb.textContent=S.mustClear?'북트럭이 꽉 찼어요 · 정리 먼저!':'다음 이용자 맞이하기';
-  $('#chips').innerHTML=c&&c.chips&&c.chips.length?c.chips.map(b=>`<button class="chip" data-act="useTitle" data-id="${b.id}">『${b.t}』</button>`).join(''):'';
+  $('#chips').innerHTML=active&&c.type==='rude'?c.order.map(i=>`<button class="chip opt" data-act="rudePick" data-i="${i}">${esc(c.data.opts[i][0])}</button>`).join('')
+    :c&&c.chips&&c.chips.length?c.chips.map(b=>`<button class="chip" data-act="useTitle" data-id="${b.id}">『${b.t}』</button>`).join(''):'';
   $('#notice').innerHTML='';
 }
 function renderLib(){
@@ -1330,6 +1375,10 @@ document.addEventListener('click',e=>{
     case 'rrTrash':rrClean(+el.dataset.d,+el.dataset.i,rect);break;
     case 'rrBook':rrTakeBook(+el.dataset.d,+el.dataset.i,rect);break;
     case 'pcTab':S.pcTab=el.dataset.t;render();break;
+    case 'rrTrouble':openTrouble(+el.dataset.d);break;
+    case 'troublePick':pickTrouble(+el.dataset.d,+el.dataset.o);break;
+    case 'troubleLater':closeModal();break;
+    case 'rudePick':rudePick(+el.dataset.i,rect);break;
     case 'odCompose':S.od=+el.dataset.id;render();setTimeout(()=>{const t=$('#odText');if(t)t.focus();},30);break;
     case 'odTpl':{const x=overdueList().find(y=>y.id===S.od);const t=$('#odText');if(x&&t)t.value=odTemplate(x);break;}
     case 'odSend':odSend();break;
@@ -1350,6 +1399,17 @@ document.addEventListener('click',e=>{
     case 'shelfAdd':addToShelf(+el.dataset.id);break;
     case 'goLive':S.scene='live';$('#opac').classList.remove('open');render();window.scrollTo({top:0});initLive();break;
     case 'role':setRole(el.dataset.r);break;
+    case 'liveTab':LV.tab=el.dataset.t;renderLive();break;
+    case 'netPw':netSetPw();break;
+    case 'netConnect':netConnect();break;
+    case 'netCompose':NETUI.compose={key:el.dataset.k,kind:el.dataset.kind};NETUI.msg='';renderNet();setTimeout(()=>{const t=document.getElementById(NETUI.compose.kind==='note'?'netNote':'netBook');if(t)t.focus();},30);break;
+    case 'netCancel':NETUI.compose=null;renderNet();break;
+    case 'netSendNote':netSendNote();break;
+    case 'netSendIll':netSendIll();break;
+    case 'netBye':netBye(el.dataset.k,el);break;
+    case 'netRead':S.net.inbox.forEach(m=>m.read=true);renderLive();scheduleSave();break;
+    case 'illAccept':netAnswer(el.dataset.id,true);break;
+    case 'illReject':netAnswer(el.dataset.id,false);break;
     case 'roomCreate':roomEnter(true);break;
     case 'roomJoin':roomEnter(false);break;
     case 'roomLeave':roomLeave(false);break;
@@ -1411,8 +1471,8 @@ async function initLive(){
   if(LV.started){renderLive();return;}LV.started=true;
   $('#nick').value=LV.nick;
   const use=n=>(window.claude&&window.claude.use)?window.claude.use(n):Promise.resolve(null);
-  const [room,user]=await Promise.all([use('room'),use('user')]).catch(()=>[null,null]);
-  LV.room=room;LV.user=user;LV.ready=true;hookRoom();renderLive();
+  
+  LV.room=null;LV.user=null;LV.ready=true;renderLive();
 }
 function peerReqs(){const out=[];
   for(const p of LV.peers){const pr=p.presence||{};if(!Array.isArray(pr.reqs))continue;
@@ -1425,49 +1485,121 @@ function peerRecs(){const out=[];
     for(const x of pr.recs.slice(0,20)){if(!x||typeof x.id!=='string'||typeof x.rid!=='string'||!validBook(x.bookId))continue;
       out.push({id:sstr(x.id,16),rid:sstr(x.rid,16),bookId:x.bookId,note:sstr(x.note,60),at:+x.at||0,peer:p.peer,by:p.by,nick:sstr(pr.nick,12),mine:p.isMe&&p.sameTab});}}
   return out.sort((a,b)=>a.at-b.at);}
+/* ---- relay networking: minimal MQTT-over-WebSocket client, several free public brokers at once ---- */
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const te=new TextEncoder(),td=new TextDecoder();
+function mqStr(x){const b=te.encode(x);return [b.length>>8,b.length&255,...b];}
+function mqLen(n){const o=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;o.push(d);}while(n>0);return o;}
+function mqPkt(h,body){return new Uint8Array([h,...mqLen(body.length),...body]);}
+class MiniMQTT{
+  constructor(url,id,will){this.url=url;this.id=id;this.will=will;this.ws=null;this.ok=false;this.buf=new Uint8Array(0);this.onmsg=null;this.onclose=null;this.pid=1;this.ping=null;this.fin=null;}
+  connect(ms=7000){return new Promise((res,rej)=>{let done=false;
+    const fin=e=>{if(done)return;done=true;clearTimeout(t);this.fin=null;e?rej(e):res();};this.fin=fin;
+    const t=setTimeout(()=>{fin(new Error('timeout'));try{this.ws&&this.ws.close();}catch(x){}},ms);
+    let ws;try{ws=new WebSocket(this.url,'mqtt');}catch(e){fin(e);return;}
+    this.ws=ws;ws.binaryType='arraybuffer';
+    ws.onopen=()=>{const w=this.will;let flags=0x02;const pay=[...mqStr(this.id)];
+      if(w){flags|=0x04|(w.retain?0x20:0);pay.push(...mqStr(w.topic));const wb=te.encode(w.payload||'');pay.push(wb.length>>8,wb.length&255,...wb);}
+      ws.send(mqPkt(0x10,[...mqStr('MQTT'),4,flags,0,40,...pay]));};
+    ws.onmessage=ev=>{if(ev.data instanceof ArrayBuffer)this.feed(new Uint8Array(ev.data));};
+    ws.onerror=()=>fin(new Error('ws'));
+    ws.onclose=()=>{const was=this.ok;this.ok=false;clearInterval(this.ping);fin(new Error('closed'));if(was&&this.onclose)this.onclose();};
+  });}
+  feed(chunk){const b=new Uint8Array(this.buf.length+chunk.length);b.set(this.buf);b.set(chunk,this.buf.length);this.buf=b;
+    while(this.buf.length>=2){let mul=1,len=0,i=1,byte;
+      do{if(i>=this.buf.length)return;byte=this.buf[i++];len+=(byte&127)*mul;mul*=128;}while(byte&128);
+      if(this.buf.length<i+len)return;
+      const type=this.buf[0]>>4,flags=this.buf[0]&15,body=this.buf.slice(i,i+len);this.buf=this.buf.slice(i+len);
+      if(type===2){if(body[1]===0){this.ok=true;this.ping=setInterval(()=>this.raw(new Uint8Array([0xC0,0])),25000);this.fin&&this.fin();}else this.fin&&this.fin(new Error('refused'));}
+      else if(type===3){const tl=(body[0]<<8)|body[1];const topic=td.decode(body.slice(2,2+tl));let p=2+tl;if((flags>>1)&3)p+=2;
+        let payload='';try{payload=td.decode(body.slice(p));}catch(e){continue;}if(this.onmsg)this.onmsg(topic,payload,!!(flags&1));}
+    }}
+  raw(u8){try{if(this.ws&&this.ws.readyState===1)this.ws.send(u8);}catch(e){}}
+  subscribe(topic){const id=(this.pid++%65535)+1;this.raw(mqPkt(0x82,[id>>8,id&255,...mqStr(topic),0]));}
+  publish(topic,payload,retain){this.raw(mqPkt(0x30|(retain?1:0),[...mqStr(topic),...te.encode(payload)]));}
+  end(){this.onclose=null;this.raw(new Uint8Array([0xE0,0]));this.ok=false;clearInterval(this.ping);try{this.ws&&this.ws.close();}catch(e){}}
+}
+const NET={clients:[],base:'',myId:'',state:{},mine:{},handlers:[],timers:[],alive:false,pubT:null,fireQ:false};
+function relayHash(code){let h1=0x811c9dc5,h2=7;for(const ch of code){const c=ch.codePointAt(0);h1=Math.imul(h1^c,16777619)>>>0;h2=(h2*31+c)>>>0;}return h1.toString(36)+h2.toString(36);}
+function safePres(p){if(!p||typeof p!=='object'||Array.isArray(p))return null;try{if(JSON.stringify(p).length>8000)return null;}catch(e){return null;}return p;}
+const relayCount=()=>NET.clients.filter(c=>c&&c.ok).length;
+function netFire(){if(NET.fireQ)return;NET.fireQ=true;setTimeout(()=>{NET.fireQ=false;const ps=LV.room?LV.room.peers():[];NET.handlers.forEach(h=>{try{h({peers:ps});}catch(e){}});},60);}
+function netOnMsg(topic,payload){
+  const pid=topic.split('/').pop();if(!pid||pid===NET.myId||!/^[a-z0-9]{4,16}$/.test(pid))return;
+  if(!payload){if(NET.state[pid]){delete NET.state[pid];netFire();}return;}
+  let o;try{o=JSON.parse(payload);}catch(e){return;}
+  if(!o||typeof o!=='object'||typeof o.ts!=='number'||Math.abs(Date.now()-o.ts)>120000)return;
+  const pr=safePres(o.p);if(!pr)return;const cur=NET.state[pid];if(cur&&cur.ts>o.ts)return;
+  NET.state[pid]={p:pr,ts:o.ts,seen:Date.now()};netFire();
+}
+function netPublishNow(){if(!NET.alive)return;const msg=JSON.stringify({ts:Date.now(),p:NET.mine});NET.clients.forEach(c=>{if(c&&c.ok)c.publish(NET.base+'/p/'+NET.myId,msg,true);});}
+function netPublish(){clearTimeout(NET.pubT);NET.pubT=setTimeout(netPublishNow,120);}
+async function netConnectOne(i){
+  const c=new MiniMQTT(BROKERS[i],'bt'+NET.myId+i,{topic:NET.base+'/p/'+NET.myId,payload:'',retain:true});
+  c.onmsg=netOnMsg;
+  c.onclose=()=>{if(NET.clients[i]===c)NET.clients[i]=null;netFire();
+    if(NET.alive)setTimeout(()=>{if(NET.alive&&!NET.clients[i])netConnectOne(i).catch(()=>{});},4000+Math.random()*4000);};
+  await c.connect();
+  if(!NET.alive){c.end();return;}
+  NET.clients[i]=c;c.subscribe(NET.base+'/p/+');if(Object.keys(NET.mine).length)netPublishNow();netFire();
+}
+async function netStart(code){
+  netStop();NET.alive=true;NET.myId=Math.random().toString(36).slice(2,12).replace(/[^a-z0-9]/g,'x');NET.base='booktruck/v2/'+relayHash(code);
+  NET.state={};NET.mine={};NET.clients=BROKERS.map(()=>null);
+  await Promise.allSettled(BROKERS.map((_,i)=>netConnectOne(i)));
+  if(!relayCount()){netStop();throw {type:'no-relay'};}
+  NET.timers.push(setInterval(()=>{if(Object.keys(NET.mine).length)netPublishNow();},15000));
+  NET.timers.push(setInterval(()=>{const now=Date.now();let ch=false;for(const k in NET.state)if(now-NET.state[k].seen>50000){delete NET.state[k];ch=true;}if(ch)netFire();},5000));
+  // brokers that failed at first get retried in the background
+  NET.timers.push(setInterval(()=>{NET.clients.forEach((c,i)=>{if(NET.alive&&!c)netConnectOne(i).catch(()=>{});});},30000));
+}
+function netStop(){
+  NET.alive=false;NET.timers.forEach(clearInterval);NET.timers=[];clearTimeout(NET.pubT);
+  NET.clients.forEach(c=>{if(c&&c.ok){c.publish(NET.base+'/p/'+NET.myId,'',true);setTimeout(()=>c.end(),200);}else if(c)c.end();});
+  NET.clients=[];NET.state={};NET.mine={};NET.handlers=[];
+}
+function makeAdapter(){return{
+  peers(){const out=Object.entries(NET.state).map(([id,v])=>({peer:id,by:null,isMe:false,sameTab:false,kind:'viewer',guest:false,presence:v.p}));
+    if(NET.myId)out.push({peer:NET.myId,by:null,isMe:true,sameTab:true,kind:'viewer',guest:false,presence:{...NET.mine}});return out;},
+  onPeers(h){NET.handlers.push(h);return()=>{};},
+  presence(patch){for(const k in patch){if(patch[k]===null)delete NET.mine[k];else NET.mine[k]=patch[k];}netPublish();netFire();return Promise.resolve();},
+  connected(){return relayCount()>0;}};}
 async function pushPresence(){
   if(!LV.room||LV.phase!=='in')return;
   const enc=new TextEncoder();let reqs=LV.myReqs.slice(-6),recs=LV.myRecs.slice(-16);
   const build=()=>({code:LV.code,role:LV.role||null,nick:LV.nick||null,host:LV.isHost||null,reqs:LV.role==='pat'?reqs:null,recs:LV.role==='vol'?recs:null});
   while(enc.encode(JSON.stringify(build())).length>3700&&(recs.length||reqs.length)){if(recs.length)recs.shift();else{const i=reqs.findIndex(r=>r.closed);reqs.splice(i>=0?i:0,1);}}
-  LV.myReqs=reqs;LV.myRecs=recs;
-  try{await LV.room.presence(build());}catch(e){toast('연결이 불안정해요. 잠시 뒤 다시 해 주세요.'+(e&&e.code?` (${esc(e.code)})`:''));}
+  LV.myReqs=reqs;LV.myRecs=recs;await LV.room.presence(build());
 }
 function roomPeers(code){return LV.room?LV.room.peers().filter(p=>p.presence&&p.presence.code===code):[];}
-function hookRoom(){
-  if(LV.hooked||!LV.room)return;LV.hooked=true;
-  LV.room.onPeers(ch=>{LV.peers=LV.phase==='in'?ch.peers.filter(p=>p.presence&&p.presence.code===LV.code):[];onRoomChange();},
-    e=>{LV.dead=e&&e.code;if(LV.phase==='in'){LV.phase='lobby';LV.peers=[];}LV.err=`실시간 연결이 끊겼어요 (${esc(LV.dead||'unknown')}). 페이지를 새로고침해 주세요.`;renderLive();});
-  LV.room.onConnection(c=>{LV.conn=c;renderLive();},()=>{});
-}
+function hookRoom(){}
 async function roomEnter(asHost){
-  if(LV.busy)return;
-  const raw=asHost?$('#hostCode').value:$('#joinCode').value,code=normCode(raw);
+  if(LV.busy||LV.phase==='in')return;
+  const code=normCode(asHost?$('#hostCode').value:$('#joinCode').value);
   LV.nick=sstr($('#nick').value.trim(),12);try{localStorage.setItem('btv-nick',LV.nick);}catch(e){}
   if(code.length<2){LV.err='입장코드는 한글·영문·숫자로 2~12자를 입력해 주세요.';renderLive();return;}
-  if(!LV.ready){LV.err='아직 연결을 준비하는 중이에요. 몇 초 뒤 다시 눌러 주세요.';renderLive();return;}
-  if(!LV.room){LV.err='이 버전에서는 같이 하기(실시간 방)를 쓸 수 없어요. claude.ai 버전에서 이용해 주세요.';renderLive();return;}
-  if(LV.dead){LV.err=`실시간 연결이 끊긴 상태예요 (${esc(LV.dead)}). 페이지를 새로고침해 주세요.`;renderLive();return;}
-  hookRoom();LV.busy=true;LV.err='';LV.phase='joining';renderLive();
-  // wait for the connection (up to 6 s)
-  for(let i=0;i<30&&!LV.room.connected();i++)await new Promise(r=>setTimeout(r,200));
-  if(!LV.room.connected()){LV.busy=false;LV.phase='lobby';LV.err='실시간 서버에 연결되지 않아요. 네트워크를 확인하고 새로고침해 주세요.';renderLive();return;}
-  await new Promise(r=>setTimeout(r,asHost?1500:2500));
-  const others=roomPeers(code).filter(p=>!p.isMe);
-  const hosts=others.filter(p=>p.presence.host);
-  if(asHost&&hosts.length){LV.busy=false;LV.phase='lobby';LV.err=`'${code}' 코드는 이미 다른 방장이 쓰고 있어요. 다른 코드를 정하거나 그 방에 입장하세요.`;renderLive();return;}
-  if(!asHost&&!hosts.length){LV.busy=false;LV.phase='lobby';LV.err=`'${code}' 방을 찾지 못했어요. 방장이 방을 열어 둔 상태인지, 코드가 맞는지 확인해 주세요.`;renderLive();return;}
+  if(typeof WebSocket==='undefined'){LV.err='이 브라우저는 실시간 연결을 지원하지 않아요.';renderLive();return;}
+  LV.busy=true;LV.err='';LV.phase='joining';renderLive();
+  try{await netStart(code);}
+  catch(e){LV.busy=false;LV.phase='lobby';LV.err='무료 중계 서버 세 곳 모두에 연결하지 못했어요. 와이파이 대신 휴대폰 데이터로 해 보거나, 잠시 뒤 다시 해 주세요. (학교·회사 네트워크는 막혀 있을 수 있어요)';renderLive();return;}
+  LV.room=makeAdapter();
+  await new Promise(r=>setTimeout(r,2500));
+  if(!NET.alive){LV.busy=false;LV.phase='lobby';renderLive();return;}
+  const hosts=roomPeers(code).filter(p=>!p.isMe&&p.presence.host);
+  if(asHost&&hosts.length){netStop();LV.room=null;LV.busy=false;LV.phase='lobby';LV.err=`'${code}' 코드는 이미 다른 방장이 쓰고 있어요. 다른 코드를 정하거나 그 방에 입장하세요.`;renderLive();return;}
+  if(!asHost&&!hosts.length){netStop();LV.room=null;LV.busy=false;LV.phase='lobby';LV.err=`'${code}' 방을 찾지 못했어요. 방장이 방을 열어 둔 상태인지, 코드가 맞는지 확인해 주세요.`;renderLive();return;}
   LV.code=code;LV.isHost=asHost;LV.phase='in';LV.busy=false;LV.myReqs=[];LV.myRecs=[];LV.seenRecs=null;LV.seenWins=null;LV.hostGone=false;LV.msg={};
+  LV.room.onPeers(ch=>{LV.peers=LV.phase==='in'?ch.peers.filter(p=>p.presence&&p.presence.code===LV.code):[];onRoomChange();});
   if(!LV.role)LV.role=asHost?'vol':'pat';
   await pushPresence();LV.peers=roomPeers(code);sfx('bell');
   toast(asHost?`방을 열었어요. 입장코드 <b>${esc(code)}</b>를 같이 할 사람에게 알려 주세요.`:`<b>${esc(code)}</b> 방에 들어왔어요!`);
   onRoomChange();
 }
 async function roomLeave(silent){
-  const was=LV.phase==='in';LV.phase='lobby';LV.isHost=false;LV.busy=false;LV.myReqs=[];LV.myRecs=[];LV.peers=[];LV.hostGone=false;LV.code='';
-  if(was&&LV.room){try{await LV.room.presence({code:null,role:null,host:null,reqs:null,recs:null,nick:null});}catch(e){}}
+  netStop();LV.room=null;LV.phase='lobby';LV.isHost=false;LV.busy=false;LV.myReqs=[];LV.myRecs=[];LV.peers=[];LV.hostGone=false;LV.code='';
   if(!silent)toast('방에서 나왔어요.');renderLive();
 }
+window.addEventListener('pagehide',()=>netStop());
 function copyCode(){
   const c=LV.code;if(!c)return;
   try{navigator.clipboard.writeText(c).then(()=>toast('입장코드를 복사했어요.'),()=>selectCode());}catch(e){selectCode();}
@@ -1501,19 +1633,20 @@ function keepInputs(root,fn){
 }
 let liveRenderTok=0;
 async function renderLive(){
-  const lb=$('#liveBadge');lb.hidden=!LV.unread;lb.textContent=LV.unread;
+  const nu=netUnread(),lb=$('#liveBadge');lb.hidden=!(LV.unread+nu);lb.textContent=LV.unread+nu;
   if(S.scene!=='live')return;
   const tok=++liveRenderTok;
   const ids=[...new Set(LV.peers.map(p=>p.by).filter(x=>typeof x==='string'))];
   let names={};if(LV.user&&ids.length){try{names=await LV.user.profiles(ids);}catch(e){}}
   if(tok!==liveRenderTok)return;
   const who=o=>o.nick||(o.by&&names[o.by]&&names[o.by].name)||'이용자';
-  $('#liveStatus').innerHTML=!LV.ready?'연결하는 중…':!LV.room
-    ?'이 버전에서는 실시간 방을 쓸 수 없어요. 같이 하기는 <a href="https://claude.ai/artifact/FPX6cMzL8aLsx1JUHUjsSo" style="color:var(--brass)">claude.ai 버전</a>에서 로그인한 상태로 이용해 주세요. 나머지 기능은 모두 쓸 수 있어요.'
-    :LV.phase==='in'?'같은 입장코드로 들어온 사람들끼리 실시간으로 요청과 추천을 주고받아요. 방을 나가면 내 요청과 추천은 사라져요.'
-    :'방장이 입장코드를 정해 방을 열면, 다른 사람은 그 코드로 들어와요.';
+  $('#liveStatus').innerHTML=LV.phase==='in'?'같은 입장코드로 들어온 사람들끼리 실시간으로 요청과 추천을 주고받아요. 방을 나가면 내 요청과 추천은 사라져요.'
+    :'방장이 입장코드를 정해 방을 열면, 다른 사람은 그 코드로 들어와요. 로그인은 필요 없어요. 공개 중계 서버를 거치니 개인정보는 적지 마세요.';
   const inRoom=LV.phase==='in';
   $('#lobby').hidden=inRoom;$('#inRoom').hidden=!inRoom;
+  $('#liveTabs').innerHTML=[['room','실시간 추천 방'],['net',`도서관 교류${netUnread()?' '+netUnread():''}`]].map(([k,t])=>`<button class="${LV.tab===k?'on':''}" data-act="liveTab" data-t="${k}">${t}</button>`).join('');
+  $('#netPanel').hidden=LV.tab!=='net';
+  if(LV.tab==='net'){$('#lobby').hidden=true;$('#inRoom').hidden=true;$('#liveStatus').textContent=LIBNET.available?'다른 플레이어의 도서관과 교류해요. 상대 도서관 이름과 교류 비밀번호를 알면 연결할 수 있어요.':'';renderNet();return;}
   $('#roomErr').textContent=LV.err||'';
   const dis=LV.busy;
   $('#createBtn').disabled=dis;$('#joinBtn').disabled=dis;
@@ -1522,7 +1655,7 @@ async function renderLive(){
   $('#roomCode').textContent=LV.code;$('#hostTag').hidden=!LV.isHost;
   $('#roomBanner').textContent=LV.hostGone?'방장이 방을 나갔어요. 남은 사람끼리는 계속할 수 있지만, 새로 들어오려는 사람은 입장할 수 없어요.':'';
   const vols=LV.peers.filter(p=>p.presence&&p.presence.role==='vol'),pats=LV.peers.filter(p=>p.presence&&p.presence.role==='pat');
-  $('#online').innerHTML=`<span>방 인원 ${LV.peers.length}명</span><span class="vol">봉사자 ${vols.length}</span><span class="pat">손님 ${pats.length}</span>`
+  $('#online').innerHTML=`<span>방 인원 ${LV.peers.length}명</span><span>중계 서버 ${relayCount()}/${BROKERS.length} 연결</span><span class="vol">봉사자 ${vols.length}</span><span class="pat">손님 ${pats.length}</span>`
     +[...vols,...pats].slice(0,16).map(p=>`<span class="${p.presence.role}">${esc(who({nick:sstr(p.presence.nick,12),by:p.by}))}${p.presence.host?' · 방장':''}${p.isMe?' (나)':''}</span>`).join('');
   document.querySelectorAll('#roles .role').forEach(b=>b.classList.toggle('on',b.dataset.r===LV.role));
   $('#patPanel').hidden=LV.role!=='pat';$('#volPanel').hidden=LV.role!=='vol';
@@ -1596,10 +1729,19 @@ const TRASH=[
  '<svg viewBox="0 0 24 24"><path d="M3 9l3-2h12l3 2-1 3 1 3-3 2H6l-3-2 1-3z" fill="#e0a23a"/><path d="M8 11h8M8 13.5h5" stroke="#fff" stroke-width="1.4"/></svg>'];
 const LAMP='<svg class="lamp" viewBox="0 0 22 30"><path d="M3 10h16l-4-9H7z" fill="#3f6b4f"/><rect x="10" y="10" width="2" height="16" fill="#c9a24a"/><rect x="5" y="26" width="12" height="3" rx="1" fill="#c9a24a"/></svg>';
 function rrMess(){let t=0,l=0;S.rr.desks.forEach(d=>{t+=d.trash.length;l+=d.left.length;});return{t,l};}
-function rrBadge(){if(!S||!S.rr)return;const m=rrMess(),n=m.t+m.l,b=$('#rrBadge');b.hidden=!n;b.textContent=n;$('#navRead').classList.toggle('attn',n>=6&&S.scene!=='read');}
+function rrBadge(){if(!S||!S.rr)return;const m=rrMess(),oc=(S.rr.complaints||[]).filter(c=>c.status==='open').length,n=m.t+m.l+oc,b=$('#rrBadge');b.hidden=!n;b.textContent=n;$('#navRead').classList.toggle('attn',(n>=6||oc>0)&&S.scene!=='read');}
 function rrTick(){
   if(!S||!S.rr||S.modal||S.over)return;const rr=S.rr,now=Date.now();let ch=false;
+  // troublemakers: other readers complain after a while, and an ignored complaint upsets the librarian
+  rr.desks.forEach((d,i)=>{const r=d.reader;if(!r||!r.trouble)return;const T=TROUBLE[r.trouble];
+    if(!r.cid&&now-r.tStart>9000){const c={id:newId(),desk:i,type:r.trouble,t:now,status:'open',esc:false};rr.complaints.push(c);rr.complaints=rr.complaints.slice(-20);r.cid=c.id;ch=true;
+      sfx('bell');toast(`📢 민원 접수 · 열람실 ${i+1}번 책상: ${T.cmp}`);libSay(`열람실에서 민원이 들어왔어. ${T.label} 이용자가 있대. 열람실에 가서 응대해 주렴.`);}
+    const c=r.cid&&rr.complaints.find(x=>x.id===r.cid);
+    if(c&&c.status==='open'&&!c.esc&&now-c.t>45000){c.esc=true;S.score-=10;S.patience--;S.streak=0;ch=true;sfx('bad');
+      libSay(`열람실 민원을 너무 오래 내버려 뒀어! 이용자분들이 많이 불편하셨대.`,true);toast('😠 민원 처리가 늦어 사서쌤 인내심이 한 칸 줄었어요 (−10)');
+      if(S.patience<=0){S.over=true;setTimeout(gameOver,1100);}}});
   rr.desks.forEach(d=>{const r=d.reader;if(!r||now-r.start<r.dur)return;
+    if(r.cid){const c=rr.complaints.find(x=>x.id===r.cid);if(c&&c.status==='open'){c.status='missed';S.score-=5;toast('민원을 해결하지 못한 채 그 이용자가 떠났어요 (−5)');}}
     if(Math.random()<.7)d.left.push(r.bookId);else{const b=B(r.bookId),sh=S.shelves[b.main];sh.splice(sh.filter(x=>cmp(B(x),b)<0).length,0,b.id);}
     if(Math.random()<.6&&d.trash.length<4){d.trash.push(Math.floor(Math.random()*TRASH.length));if(Math.random()<.3&&d.trash.length<4)d.trash.push(Math.floor(Math.random()*TRASH.length));}
     d.reader=null;ch=true;});
@@ -1609,7 +1751,8 @@ function rrTick(){
     const pool=S.shelves.flat().filter(id=>!busy.has(id));
     if(free.length&&pool.length){free.sort((a,b)=>(a.d.trash.length+a.d.left.length)-(b.d.trash.length+b.d.left.length));
       const o=free[Math.random()<.7?0:Math.floor(Math.random()*free.length)],id=rand(pool),b=B(id),sh=S.shelves[b.main];sh.splice(sh.indexOf(id),1);
-      o.d.reader={look:lookFor(rand(['대학생','직장인','어르신','이용자','중학생'])),bookId:id,start:now,dur:25000+Math.random()*35000,fresh:true};ch=true;}
+      const nT=rr.desks.filter(d=>d.reader&&d.reader.trouble).length,tr=nT<2&&Math.random()<.2?rand(Object.keys(TROUBLE)):null;
+      o.d.reader={look:lookFor(tr==='run'?'어린이':rand(['대학생','직장인','어르신','이용자','중학생'])),bookId:id,start:now,dur:(tr?55000:25000)+Math.random()*35000,fresh:true,trouble:tr,tStart:now,cid:null};ch=true;}
     rr.next=now+9000+Math.random()*10000;}
   const m=rrMess();
   if(m.t+m.l>=8&&!rr.warned){rr.warned=true;libSay('열람실 책상이 엉망이래. 짬이 나면 정리하고 오렴!');}
@@ -1621,12 +1764,14 @@ setInterval(rrTick,1000);
 function renderReading(){
   if(S.scene!=='read'||!S.rr)return;const rr=S.rr,now=Date.now();rr.dirty=false;const m=rrMess();
   const readers=rr.desks.filter(d=>d.reader).length;
-  $('#rrStats').innerHTML=`<span>읽는 사람 ${readers}명</span><span>치울 쓰레기 ${m.t}개</span><span>두고 간 책 ${m.l}권</span><span>오늘 정리 ${rr.cleaned}번</span><span>북트럭 ${S.truck.length}/${CAP}</span>`;
+  const openC=rr.complaints.filter(c=>c.status==='open').length;
+  $('#rrStats').innerHTML=`${openC?`<span style="border-color:var(--stamp);color:#ffb4a2">처리할 민원 ${openC}건</span>`:''}<span>읽는 사람 ${readers}명</span><span>치울 쓰레기 ${m.t}개</span><span>두고 간 책 ${m.l}권</span><span>오늘 정리 ${rr.cleaned}번</span><span>북트럭 ${S.truck.length}/${CAP}</span>`;
   $('#rrGrid').innerHTML=rr.desks.map((d,i)=>{const r=d.reader;
-    const seat=r?`<div class="${r.fresh?'enter':''}">${avatarSVG(r.look,'neutral')}</div>`:'<span class="chair"></span>';if(r)r.fresh=false;
+    const T=r&&r.trouble?TROUBLE[r.trouble]:null,cmp=T&&r.cid?rr.complaints.find(x=>x.id===r.cid):null;
+    const seat=r?`${T?`<button class="trouble${cmp?' complained':''}" data-act="rrTrouble" data-d="${i}">${T.icon} ${T.label}${cmp?' · 민원':''}</button>`:''}<div class="${r.fresh?'enter':''}">${avatarSVG(r.look,T?(r.trouble==='run'?'happy':'neutral'):'neutral')}</div>`:'<span class="chair"></span>';if(r)r.fresh=false;
     const items=d.left.map((id,k)=>{const b=B(id);return `<button class="rbook" style="background:${b.color}" data-act="rrBook" data-d="${i}" data-i="${k}" title="『${esc(b.t)}』 북트럭에 담기">『${esc(b.t)}』</button>`;}).join('')
       +d.trash.map((t,k)=>`<button class="rtrash" data-act="rrTrash" data-d="${i}" data-i="${k}" aria-label="쓰레기 치우기">${TRASH[t]}</button>`).join('');
-    return `<div class="rdesk"><div class="rseat">${seat}</div><div class="rtable"><span class="glow"></span>${LAMP}
+    return `<div class="rdesk"><div class="rseat ${T?r.trouble:''}">${seat}</div><div class="rtable"><span class="glow"></span>${LAMP}
       ${r?`<div class="reading">『${esc(B(r.bookId).t)}』 읽는 중</div><div class="prog"><i data-prog="${i}" style="width:${Math.min(100,(now-r.start)/r.dur*100)}%"></i></div>`:''}
       <div class="items">${items||(r?'':'<span class="rr-empty">빈자리</span>')}</div></div></div>`;}).join('');
 }
@@ -1635,6 +1780,73 @@ function rrTakeBook(di,k,rect){const d=S.rr.desks[di];if(!d||d.left[k]==null)ret
   if(S.truck.length>=CAP){toast('북트럭이 꽉 찼어요. 먼저 서가에 꽂고 와 주세요.');return;}
   const id=d.left.splice(k,1)[0];S.truck.push(id);if(S.truck.length>=CAP)S.mustClear=true;S.rr.cleaned++;S.score+=3;floatAt(rect,'+3','good');sfx('drop');
   toast(`『${esc(B(id).t)}』을(를) 북트럭에 담았어요 (${S.truck.length}/${CAP})`);S.rr.dirty=true;render();}
+
+/* ---------- difficult patrons & complaints ---------- */
+const TROUBLE={
+ noise:{icon:'📱',label:'큰 소리로 통화 중',cmp:'옆자리 이용자가 너무 시끄럽게 통화해요.',opts:[
+   ['조용히 다가가, 통화는 열람실 밖에서 해 주시도록 부탁드린다','best','아, 죄송해요. 나가서 받을게요.'],
+   ['멀리서 "조용히 하세요!" 하고 크게 외친다','bad','(다른 이용자들까지 깜짝 놀라 쳐다본다)'],
+   ['통화가 끝날 때까지 기다려 본다','mid','(통화는 끝났지만 주변 이용자들 표정이 안 좋다)']]},
+ food:{icon:'🍔',label:'음식을 먹는 중',cmp:'열람실에서 햄버거 냄새가 나요.',opts:[
+   ['음식은 휴게실에서 드시도록 위치를 안내한다','best','아, 휴게실이 있었군요. 거기서 먹을게요.'],
+   ['말없이 음식을 치워 버린다','bad','제 걸 왜 마음대로 치워요?!'],
+   ['책에만 안 묻게 조심해 달라고 한다','mid','네~ (냄새는 계속 난다)']]},
+ run:{icon:'💨',label:'아이가 뛰어다니는 중',cmp:'아이가 열람실을 뛰어다녀서 집중이 안 돼요.',opts:[
+   ['보호자를 찾아, 아이와 함께 어린이자료실로 가시도록 안내한다','best','죄송해요. 아이랑 어린이실로 갈게요.'],
+   ['아이를 붙잡고 큰 소리로 혼낸다','bad','(아이가 울음을 터뜨려 열람실이 더 시끄러워졌다)'],
+   ['같이 놀아 주며 달래 본다','mid','(아이는 신났지만 열람실은 여전히 어수선하다)']]}};
+const RUDE=[
+ {ask:'반납이 3주 늦었다고 대출 정지라니요? 단골인데 그냥 좀 풀어 줘요!',opts:[
+   ['대출 정지 규정을 차분히 설명하고, 정지가 끝나는 날짜를 알려 드린다','best','규정이 그렇다니 어쩔 수 없죠… 날짜 알려 줘서 고마워요.'],
+   ['단골이시니 몰래 정지를 풀어 드린다','rule','오, 역시 말이 통하네!'],
+   ['"규정은 규정이에요!" 하고 딱 잘라 말한다','bad','뭐 이렇게 불친절해요?!']]},
+ {ask:'이 책 찢어진 거 원래 그랬어요. 나 아니라고요!',opts:[
+   ['책 상태를 함께 확인하고, 훼손 도서 처리 절차를 정중하게 안내한다','best','…같이 보니 제가 그런 것 같네요. 절차대로 할게요.'],
+   ['"딱 봐도 손님이 그랬네요" 하고 변상부터 요구한다','bad','지금 저를 의심하는 거예요?!'],
+   ['확인하지 않고 그냥 넘어간다','mid','휴, 다행이다.']]},
+ {ask:'찾는 책이 왜 하나도 없어요? 도서관이 이래서 되겠어요?!',opts:[
+   ['불편에 공감하고, 상호대차와 희망도서 신청 방법을 안내한다','best','그런 방법이 있었군요. 신청해 볼게요.'],
+   ['"없으면 서점에 가서 사세요"라고 말한다','bad','공공도서관에서 그게 할 말이에요?!'],
+   ['죄송하다는 말만 계속 반복한다','mid','…그래서 어떻게 해 준다는 거예요?']]},
+ {ask:'열람실에 가방 놓고 자리 맡아 둔 건데 왜 치웠어요?',opts:[
+   ['자리 비움 규정을 설명하고, 짐은 보관함에 잘 있다고 안내한다','best','아, 규정이 있었군요. 짐 찾아갈게요.'],
+   ['"자리 맡기는 금지예요!" 하고 언성을 높인다','bad','왜 소리를 질러요?'],
+   ['가방을 다시 그 자리에 가져다 둔다','mid','그래야죠. (기다리던 다른 이용자들이 수군거린다)']]},
+ {ask:'와이파이가 왜 이렇게 느려요! 세금 꼬박꼬박 내는데!',opts:[
+   ['불편에 공감하며 담당 부서에 전달하겠다고 하고, 잘 터지는 자리를 안내한다','best','오, 여기선 잘 되네요. 고마워요.'],
+   ['"그건 제 일이 아니라서요"라고 말한다','bad','그럼 누구 일인데요?!'],
+   ['같이 화를 내며 맞장구친다','mid','그쵸? (사서쌤이 곤란한 표정을 짓는다)']]},
+ {ask:'(큰 소리로) 여기 화장실은 왜 이렇게 멀어요! 반납하는 김에 말하는 건데요!',opts:[
+   ['목소리를 조금 낮춰 달라고 부드럽게 부탁하고, 가까운 화장실 위치를 안내한다','best','아, 제가 너무 컸나요. 고마워요.'],
+   ['"조용히 하세요!" 하고 똑같이 크게 말한다','bad','지금 나한테 소리 지른 거예요?!'],
+   ['못 들은 척한다','mid','(이용자가 더 크게 말한다)']]},
+ {ask:'다른 사람이 빌린 책, 내가 먼저 봐야 하니까 지금 당장 돌려받아 줘요!',opts:[
+   ['대출 중인 책은 반납 후 예약 순서대로 드린다고 설명하고, 예약을 걸어 드린다','best','예약이 되는군요. 그럼 그렇게 해 주세요.'],
+   ['빌려 간 이용자에게 당장 가져오라고 전화한다','rule','그래야죠! 빨리요!'],
+   ['"그건 불가능해요" 한마디만 한다','bad','아니, 방법을 알려 줘야죠!']]}];
+function rudePick(i,rect){
+  const c=S.cust;if(!c||c.type!=='rude'||c.leaving)return;const o=c.data.opts[i];if(!o)return;
+  if(o[1]==='best'){gain(15,rect);S.stats.calm=(S.stats.calm||0)+1;libSay('잘했어. 공감하면서도 규정을 지켜 안내하는 게 정답이야.');return finish(3,o[2]);}
+  if(o[1]==='mid'){gain(5,rect);libSay('급한 불은 껐지만, 규정을 설명하고 다른 방법을 안내하면 더 좋았을 거야.');return finish(2,o[2]);}
+  lose(10,rect);
+  if(o[1]==='rule'){S.patience--;S.streak=0;libSay('규정을 몰래 어기면 안 돼! 다른 이용자들과의 형평성 문제가 생겨.',true);if(S.patience<=0){S.over=true;setTimeout(gameOver,1100);}}
+  else libSay('이용자와 감정싸움을 하면 안 되지! 화난 분일수록 차분하게 응대하렴.',true);
+  return finish(1,o[2]);
+}
+function openTrouble(di){
+  const d=S.rr.desks[di],r=d&&d.reader;if(!r||!r.trouble)return;const T=TROUBLE[r.trouble],order=shuffle([0,1,2]);
+  showModal(`<div class="eyebrow">열람실 ${di+1}번 책상</div><h2>${T.icon} ${esc(T.label)}</h2><p>${esc(T.cmp)} 어떻게 응대할까요?</p>
+    <div class="optlist">${order.map(o=>`<button class="btn ghost" data-act="troublePick" data-d="${di}" data-o="${o}">${esc(T.opts[o][0])}</button>`).join('')}</div>
+    <div class="row-btns"><button class="btn ghost" data-act="troubleLater">나중에 하기</button></div>`,'trouble');
+}
+function pickTrouble(di,oi){
+  const d=S.rr.desks[di],r=d&&d.reader;if(!r||!r.trouble)return closeModal();const T=TROUBLE[r.trouble],o=T.opts[oi];if(!o)return;
+  const c=r.cid&&S.rr.complaints.find(x=>x.id===r.cid);closeModal();
+  if(o[1]==='best'){S.score+=10;S.stats.calm=(S.stats.calm||0)+1;r.trouble=null;if(c)c.status='done';sfx('ok');toast(`“${esc(o[2])}” · 민원 해결 (+10)`);libSay('조용하고 정중하게 잘 응대했어. 열람실이 다시 평화로워졌네.');}
+  else if(o[1]==='mid'){S.score+=3;r.trouble=null;if(c)c.status='done';sfx('pick');toast(`“${esc(o[2])}” (+3)`);libSay('일단 해결은 됐지만, 이용자에게 다른 장소를 안내했으면 더 좋았을 거야.');}
+  else{S.score-=5;if(c)c.status='bad';d.left.push(r.bookId);d.reader=null;sfx('bad');toast(`“${esc(o[2])}” (−5)`);libSay('열람실에서 큰 소리를 내거나 거칠게 대하면 안 돼! 다른 이용자들도 다 불편해져.',true);}
+  S.rr.dirty=true;render();
+}
 
 /* ---------- university volunteers: up to 4 at once; shelve truck books and tidy the reading room ---------- */
 const SCHOOLS=['한빛대학교','누리대학교','새솔대학교','다온대학교','푸른대학교'];
@@ -1748,7 +1960,7 @@ function compare(cm){const L=[[0.01,'지우개 높이'],[14,'스마트폰 길이
   let r='';for(const [c,t] of L)if(cm>=c&&t)r=t;return r?`${r}만큼 쌓였어요`:'첫 책을 쌓아 보세요';}
 function renderShelf(){
   if(S.scene!=='shelf')return;
-  $('#msMode').innerHTML=SH.note||(SH.mode==='db'?'내 계정에 저장돼요. 나만 볼 수 있어요.':SH.mode==='local'?'로그인 정보를 쓸 수 없어서 <b>이 기기 브라우저에만</b> 저장돼요. 브라우저 데이터를 지우면 사라질 수 있어요.':'불러오는 중…');
+  $('#msMode').innerHTML=SH.note||(SH.mode==='db'?'내 계정에 저장돼요. 나만 볼 수 있어요.':SH.mode==='local'?'<b>이 기기 브라우저에만</b> 저장돼요. 브라우저 데이터를 지우면 사라질 수 있어요.':'불러오는 중…');
   const done=SH.items.filter(e=>e.status==='done'),yr=new Date().getFullYear(),thisYear=done.filter(e=>(e.end||'').startsWith(yr+''));
   const rated=done.filter(e=>e.rating),avg=rated.length?(rated.reduce((s,e)=>s+e.rating,0)/rated.length).toFixed(1):'-';
   const cm=heightCm(done);
@@ -1867,7 +2079,7 @@ async function sfSearch(){
 function renderCands(){
   const box=$('#sf-res');if(!box)return;
   const st={loading:'<div class="hint"><span class="spin"></span>Claude에게 책 정보를 물어보는 중이에요…</div>',
-    none:'<div class="hint">이 화면에서는 AI 정보 찾기를 쓸 수 없어서 도서관 소장 책만 보여 줘요.</div>',
+    none:'<div class="hint">이 버전에는 AI 정보 찾기가 없어서 도서관 소장 책만 찾아요. 출판사·발행연도는 직접 입력해 주세요.</div>',
     denied:'<div class="hint">AI 정보 찾기가 허용되지 않아 도서관 소장 책만 보여 줘요.</div>',
     rate:'<div class="hint">잠시 사용량이 많아요. 조금 뒤에 다시 <b>정보 찾기</b>를 눌러 주세요.</div>',
     error:'<div class="hint">AI 정보를 가져오지 못했어요. 다시 <b>정보 찾기</b>를 눌러 보거나 직접 입력해 주세요.</div>',done:''}[SH.aiState]||'';
@@ -1914,6 +2126,149 @@ async function addToShelf(bookId){
   catch(e){toast('담지 못했어요. 다시 해 주세요.');}
 }
 
+/* ---------- library network (notes + interlibrary loan between players) ---------- */
+/* LIBNET-TRANSPORT: same free public MQTT relays, separate connections, retained topics keep messages for offline players */
+const LIBNET={available:true,clients:BROKERS.map(()=>null),subs:new Set(),onMsg:null,onUp:null,started:false,
+  start(){if(this.started)return;this.started=true;BROKERS.forEach((_,i)=>this.one(i).catch(()=>{}));
+    setInterval(()=>this.clients.forEach((c,i)=>{if(!c)this.one(i).catch(()=>{});}),30000);},
+  async one(i){if(this.clients[i]||this['busy'+i])return;this['busy'+i]=true;
+    const c=new MiniMQTT(BROKERS[i],'bl'+DEV.slice(0,10)+i+Math.random().toString(36).slice(2,6),null);
+    c.onmsg=(t,p)=>{if(this.onMsg)this.onMsg(t,p);};
+    c.onclose=()=>{if(this.clients[i]===c)this.clients[i]=null;setTimeout(()=>{if(!this.clients[i])this.one(i).catch(()=>{});},5000+Math.random()*4000);};
+    try{await c.connect();this.clients[i]=c;this.subs.forEach(t=>c.subscribe(t));if(this.onUp)this.onUp();}finally{this['busy'+i]=false;}},
+  sub(t){if(this.subs.has(t))return;this.subs.add(t);this.clients.forEach(c=>{if(c&&c.ok)c.subscribe(t);});},
+  pub(t,p,r){this.clients.forEach(c=>{if(c&&c.ok)c.publish(t,p,r);});},
+  count(){return this.clients.filter(c=>c&&c.ok).length;}};
+
+let DEV='';try{DEV=localStorage.getItem('btv-dev')||'';if(!DEV){DEV=Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10);localStorage.setItem('btv-dev',DEV);}}catch(e){DEV=Math.random().toString(36).slice(2,18);}
+LV.tab='room';
+const NL={reg:{}};const NETUI={compose:null,msg:'',good:false};let COVER_BUSY=false;
+function newNet(){return{pw:'',pwh:'',partners:[],out:{},seen:[],inbox:[],reqs:[],pending:[]};}
+function cleanNet(o){const n=newNet();if(!o||typeof o!=='object')return n;const st=(v,k)=>typeof v==='string'?v.slice(0,k):'';
+  n.pw=st(o.pw,12);n.pwh=st(o.pwh,64);
+  n.partners=(Array.isArray(o.partners)?o.partners:[]).filter(x=>x&&typeof x.key==='string').slice(0,20).map(x=>({key:st(x.key,40),name:st(x.name,14)}));
+  if(o.out&&typeof o.out==='object')for(const k in o.out)if(Array.isArray(o.out[k]))n.out[st(k,40)]=o.out[k].slice(-30);
+  n.seen=(Array.isArray(o.seen)?o.seen:[]).filter(x=>typeof x==='string').slice(-600);
+  n.inbox=(Array.isArray(o.inbox)?o.inbox:[]).filter(m=>m&&typeof m.text==='string').slice(0,60);
+  n.reqs=(Array.isArray(o.reqs)?o.reqs:[]).filter(r=>r&&validBook(r.bookId)).slice(-30);
+  n.pending=(Array.isArray(o.pending)?o.pending:[]).filter(r=>r&&validBook(r.bookId)).slice(-10);return n;}
+const libKey=name=>typeof relayHash==='function'?relayHash(NORM(name)):'';
+const myKey=()=>libKey(S.libName||'');
+function netUnread(){return S&&S.net?S.net.inbox.filter(m=>!m.read).length+S.net.pending.length:0;}
+async function sha(str){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32);}
+  catch(e){let h=0;for(const ch of str)h=(h*131+ch.charCodeAt(0))>>>0;return 'x'+h.toString(16);}}
+function netOnMsg(topic,payload){
+  const parts=topic.split('/');
+  if(parts[1]==='lib'){const k=parts[2];if(!payload){delete NL.reg[k];return;}try{const o=JSON.parse(payload);if(o&&typeof o.name==='string'&&typeof o.dev==='string'){const cur=NL.reg[k];if(!cur||(+o.ts||0)>=(+cur.ts||0))NL.reg[k]={name:o.name.slice(0,14),dev:o.dev,pwh:typeof o.pwh==='string'?o.pwh:'',ts:+o.ts||0};}}catch(e){}if(S.scene==='live'&&LV.tab==='net')renderNet();return;}
+  if(parts[1]==='box'&&S&&S.started&&parts[2]===myKey()&&payload){let o;try{o=JSON.parse(payload);}catch(e){return;}if(!o||!Array.isArray(o.items))return;netHandle(parts[3],sstr(o.from,14),o.items.slice(-30));}
+}
+function netHandle(fromKey,fromName,items){
+  const N=S.net,seen=new Set(N.seen);let ch=false;
+  for(const it of items){if(!it||typeof it.id!=='string'||seen.has(it.id))continue;seen.add(it.id);N.seen.push(it.id);ch=true;
+    const partner=N.partners.find(p=>p.key===fromKey);
+    if(it.kind==='hello'){if(N.pwh&&it.pwh===N.pwh&&!partner&&fromKey!==myKey()){N.partners.push({key:fromKey,name:fromName||'이름 모를 도서관'});sfx('bell');toast(`🤝 ${esc(fromName)}이(가) 우리 도서관과 교류를 시작했어요!`);}continue;}
+    if(!partner)continue;
+    if(it.kind==='note'&&typeof it.text==='string'){N.inbox.unshift({id:it.id,fromKey,fromName:partner.name,text:it.text.slice(0,200),t:+it.t||Date.now(),read:false});N.inbox=N.inbox.slice(0,60);sfx('bell');toast(`✉️ ${esc(partner.name)}에서 쪽지가 왔어요.`);}
+    else if(it.kind==='ill-req'&&validBook(it.bookId)){N.pending.push({id:sstr(it.reqId,24),fromKey,fromName:partner.name,bookId:it.bookId,note:sstr(it.note,80),t:+it.t||Date.now()});sfx('bell');}
+    else if(it.kind==='ill-res'){const r=N.reqs.find(x=>x.id===it.reqId);if(r&&r.status==='wait'){r.status=it.ok?'ok':'no';
+      if(it.ok){S.score+=10;sfx('ok');toast(`📦 ${esc(partner.name)}이(가) 『${esc(B(r.bookId).t)}』 상호대차를 수락했어요! 책이 오는 중이에요 (+10)`);}
+      else toast(`${esc(partner.name)}이(가) 『${esc(B(r.bookId).t)}』 상호대차를 거절했어요.${it.reason?' ('+esc(sstr(it.reason,40))+')':''}`);}}
+    else if(it.kind==='bye'){N.partners=N.partners.filter(p=>p.key!==fromKey);toast(`${esc(partner.name)}과(와) 교류가 끝났어요.`);}
+  }
+  if(N.seen.length>600)N.seen=N.seen.slice(-600);
+  if(ch){scheduleSave();render();}
+}
+function netPublishReg(){if(!S.libName)return;LIBNET.pub('bt3/lib/'+myKey(),JSON.stringify({name:S.libName,dev:DEV,pwh:S.net.pwh||'',ts:Date.now()}),true);}
+function netPublishBox(k){LIBNET.pub(`bt3/box/${k}/${myKey()}`,JSON.stringify({from:S.libName,items:(S.net.out[k]||[]).slice(-30)}),true);}
+function netAfterStart(){if(!LIBNET.available)return;LIBNET.start();LIBNET.sub(`bt3/box/${myKey()}/+`);S.net.partners.forEach(p=>LIBNET.sub('bt3/lib/'+p.key));netPublishReg();Object.keys(S.net.out).forEach(netPublishBox);}
+LIBNET.onMsg=netOnMsg;
+LIBNET.onUp=()=>{if(S&&S.started)netAfterStart();};
+setInterval(()=>{if(S&&S.started&&LIBNET.available&&LIBNET.count())netPublishReg();},60000);
+function netSend(k,item){item.id=newId()+Date.now().toString(36);item.t=Date.now();const o=S.net.out;o[k]=(o[k]||[]).concat(item).slice(-30);netPublishBox(k);scheduleSave();}
+async function waitRelay(ms){LIBNET.start();const t0=Date.now();while(!LIBNET.count()&&Date.now()-t0<ms)await new Promise(r=>setTimeout(r,200));return LIBNET.count()>0;}
+async function lookupLib(k,ms=2600){LIBNET.sub('bt3/lib/'+k);const t0=Date.now();while(!NL.reg[k]&&Date.now()-t0<ms)await new Promise(r=>setTimeout(r,150));return NL.reg[k]||null;}
+async function checkLibName(name,pwh){
+  if(!LIBNET.available)return true;
+  const err=$('#coverErr');COVER_BUSY=true;['contBtn','newBtn'].forEach(id=>$('#'+id).disabled=true);err.textContent='도서관 이름이 겹치는지 확인하는 중…';
+  try{
+    if(!await waitRelay(7000)){err.textContent='중계 서버에 연결하지 못해서 이름 중복 확인을 건너뛰었어요. 도서관 교류는 연결되면 쓸 수 있어요.';return true;}
+    const reg=await lookupLib(libKey(name));
+    if(reg&&reg.dev!==DEV&&Date.now()-reg.ts<1000*60*60*24*30){err.textContent=`'${name}'은(는) 다른 플레이어가 이미 쓰고 있는 도서관 이름이에요. 다른 이름을 정해 주세요.`;return false;}
+    err.textContent='';return true;
+  }finally{COVER_BUSY=false;$('#newBtn').disabled=false;$('#contBtn').disabled=!SV.best;}
+}
+async function netSetPw(){
+  const v=$('#netPw').value.trim();if(v.length<4){NETUI.msg='비밀번호는 4~12자로 정해 주세요.';NETUI.good=false;renderNet();return;}
+  S.net.pw=v.slice(0,12);S.net.pwh=await sha(myKey()+':'+S.net.pw);netPublishReg();NETUI.msg='교류 비밀번호를 저장했어요. 상대에게 도서관 이름과 함께 알려 주세요.';NETUI.good=true;scheduleSave();renderNet();
+}
+async function netConnect(){
+  const name=$('#netName').value.trim().slice(0,14),pw=$('#netPass').value.trim();const say=(t,g)=>{NETUI.msg=t;NETUI.good=!!g;renderNet();};
+  if(!name||!pw)return say('상대 도서관 이름과 비밀번호를 모두 입력해 주세요.');
+  const k=libKey(name);if(k===myKey())return say('우리 도서관이에요. 다른 도서관 이름을 입력해 주세요.');
+  if(S.net.partners.some(p=>p.key===k))return say('이미 교류 중인 도서관이에요.');
+  if(S.net.partners.length>=20)return say('교류 도서관은 20곳까지예요.');
+  say('상대 도서관을 찾는 중…',true);
+  if(!await waitRelay(7000))return say('중계 서버에 연결하지 못했어요. 잠시 뒤 다시 해 주세요.');
+  const reg=await lookupLib(k,3500);if(!reg)return say(`'${name}' 도서관을 찾지 못했어요. 이름을 정확히 입력했는지 확인해 주세요.`);
+  if(!reg.pwh)return say(`'${reg.name}'은(는) 아직 교류 비밀번호를 정하지 않았어요.`);
+  const h=await sha(k+':'+pw);if(h!==reg.pwh)return say('비밀번호가 맞지 않아요.');
+  S.net.partners.push({key:k,name:reg.name});LIBNET.sub('bt3/lib/'+k);netSend(k,{kind:'hello',pwh:h});
+  $('#netName').value='';$('#netPass').value='';sfx('ok');say(`🤝 ${reg.name}과(와) 연결됐어요! 이제 쪽지와 상호대차를 주고받을 수 있어요.`,true);render();
+}
+function netSendNote(){const c=NETUI.compose,t=$('#netNote');if(!c||!t)return;const v=t.value.trim();
+  if(v.length<2){NETUI.msg='쪽지 내용을 적어 주세요.';NETUI.good=false;renderNet();return;}
+  netSend(c.key,{kind:'note',text:v.slice(0,200)});NETUI.compose=null;NETUI.msg='쪽지를 보냈어요.';NETUI.good=true;sfx('pick');renderNet();}
+function netSendIll(){const c=NETUI.compose,t=$('#netBook');if(!c||!t)return;const m=findBook(t.value);
+  if(!m.book){NETUI.msg=m.cands&&m.cands.length?'정확한 제목을 골라 주세요: '+m.cands.map(b=>'『'+esc(b.t)+'』').join(', '):'도서 목록에 없는 제목이에요.';NETUI.good=false;renderNet();return;}
+  if(S.net.reqs.some(r=>r.toKey===c.key&&r.bookId===m.book.id&&r.status==='wait')){NETUI.msg='이미 신청해서 답을 기다리는 책이에요.';NETUI.good=false;renderNet();return;}
+  const p=S.net.partners.find(x=>x.key===c.key);const req={id:newId()+Date.now().toString(36),toKey:c.key,toName:p?p.name:'',bookId:m.book.id,status:'wait',t:Date.now()};
+  S.net.reqs.push(req);S.net.reqs=S.net.reqs.slice(-30);const note=($('#netIllNote')&&$('#netIllNote').value.trim().slice(0,80))||'';
+  netSend(c.key,{kind:'ill-req',reqId:req.id,bookId:m.book.id,note});NETUI.compose=null;NETUI.msg=`『${m.book.t}』 상호대차를 신청했어요. 상대 도서관의 답을 기다려요.`;NETUI.good=true;sfx('pick');renderNet();}
+function netBye(k,el){if(!el.dataset.confirm){el.dataset.confirm='1';el.textContent='정말 끊을까요?';return;}
+  const p=S.net.partners.find(x=>x.key===k);netSend(k,{kind:'bye'});S.net.partners=S.net.partners.filter(x=>x.key!==k);NETUI.msg=p?`${p.name}과(와) 교류를 끊었어요.`:'';NETUI.good=true;render();}
+function netAnswer(id,ok){
+  const N=S.net,r=N.pending.find(x=>x.id===id);if(!r)return closeModal();const b=B(r.bookId),sh=S.shelves[b.main],on=sh.includes(b.id);
+  if(ok&&!on)return;
+  if(ok){sh.splice(sh.indexOf(b.id),1);S.out.push(b.id);S.loans[b.id]={who:r.fromName,due:S.day+14,ill:true};S.score+=10;sfx('ok');toast(`『${esc(b.t)}』을(를) ${esc(r.fromName)}(으)로 보냈어요 (+10)`);}
+  else toast(`${esc(r.fromName)}의 상호대차 요청을 거절했어요.`);
+  netSend(r.fromKey,{kind:'ill-res',reqId:r.id,ok,reason:ok?'':(on?'지금은 보내기 어려워요':'서가에 없는 책이에요')});
+  N.pending=N.pending.filter(x=>x!==r);closeModal();render();
+}
+// pop up incoming interlibrary loan requests one at a time when no other window is open
+setInterval(()=>{if(!S||!S.started||S.modal||S.over||!S.net.pending.length)return;const r=S.net.pending[0],b=B(r.bookId),st=bookStatus(b),on=st[0]==='in';
+  showModal(`<div class="eyebrow">상호대차 요청</div><h2>${esc(r.fromName)}에서 책을 빌려 달래요</h2>
+    <p><b>『${esc(b.t)}』</b> ${esc(b.a)} · <span class="mono">${esc(call(b))}</span></p>${r.note?`<p>“${esc(r.note)}”</p>`:''}
+    <p>우리 도서관 상태: <b>${esc(st[1])}</b></p>${on?'<p>수락하면 서가에서 이 책을 꺼내 보내요. 2주 뒤 반납 예정이에요.</p>':'<p class="cover-warn" style="color:var(--stamp)">지금 서가에 없어서 보낼 수 없어요. 거절하면 상대에게 이유를 알려 줘요.</p>'}
+    <div class="row-btns"><button class="btn ghost" data-act="illReject" data-id="${esc(r.id)}">거절</button><button class="btn" data-act="illAccept" data-id="${esc(r.id)}"${on?'':' disabled'}>수락하고 보내기</button></div>`,'illask');},1000);
+function renderNet(){
+  const el=$('#netPanel');if(!el||S.scene!=='live'||LV.tab!=='net')return;
+  if(!LIBNET.available){el.innerHTML=`<div class="lcard" style="grid-column:1/-1"><h3>도서관 교류</h3><div class="off">도서관 교류는 <b>웹 버전</b>(GitHub에 올린 주소)에서만 쓸 수 있어요. 이 claude.ai 화면에서는 바깥 중계 서버에 연결할 수 없거든요.</div></div>`;return;}
+  const N=S.net,cnt=LIBNET.count();
+  keepInputs(el,()=>{
+    const comp=NETUI.compose,cp=comp&&N.partners.find(p=>p.key===comp.key);
+    const partner=p=>{const reg=NL.reg[p.key],ago2=reg&&reg.ts?ago(reg.ts):'';return `<div class="partner"><span class="nm">${esc(p.name)}</span><span class="lp">${ago2?'최근 접속 '+ago2:'접속 정보 확인 중'}</span>
+      <div class="acts"><button class="btn" data-act="netCompose" data-k="${esc(p.key)}" data-kind="note">쪽지 보내기</button><button class="btn" data-act="netCompose" data-k="${esc(p.key)}" data-kind="ill">상호대차 신청</button><button class="btn ghost" data-act="netBye" data-k="${esc(p.key)}">교류 끊기</button></div>
+      ${cp&&cp.key===p.key?(comp.kind==='note'?`<div class="lform"><textarea id="netNote" maxlength="200" placeholder="${esc(p.name)}에 보낼 쪽지 (200자)"></textarea><button class="btn" data-act="netSendNote">보내기</button><button class="btn ghost" data-act="netCancel">취소</button></div>`
+        :`<div class="lform"><input id="netBook" list="catalogTitles" maxlength="80" placeholder="빌리고 싶은 책 제목" autocomplete="off"><input id="netIllNote" maxlength="80" placeholder="한마디 (선택)" autocomplete="off"><button class="btn" data-act="netSendIll">신청하기</button><button class="btn ghost" data-act="netCancel">취소</button></div>`):''}</div>`;};
+    el.innerHTML=`<div class="lcol">
+      <div class="lcard"><h3>우리 도서관 · ${esc(S.libName||'')}</h3>
+        <p class="lp">중계 서버 ${cnt}/3 연결 · 다른 도서관이 우리와 연결하려면 이 이름과 <b>교류 비밀번호</b>가 필요해요.</p>
+        <div class="lform"><input id="netPw" maxlength="12" placeholder="교류 비밀번호 (4~12자)" autocomplete="off"><button class="btn" data-act="netPw">${N.pwh?'비밀번호 바꾸기':'비밀번호 정하기'}</button></div>
+        <p class="lp">${N.pwh?`지금 비밀번호: <b>${esc(N.pw)}</b>`:'아직 비밀번호가 없어서 아무도 우리 도서관과 연결할 수 없어요.'}</p></div>
+      <div class="lcard"><h3>다른 도서관과 연결하기</h3>
+        <div class="lform"><input id="netName" maxlength="14" placeholder="상대 도서관 이름" autocomplete="off"><input id="netPass" maxlength="12" placeholder="상대의 교류 비밀번호" autocomplete="off"><button class="btn" data-act="netConnect">연결하기</button></div>
+        <div class="netmsg${NETUI.good?' good':''}">${esc(NETUI.msg)}</div></div>
+      <div class="lcard"><h3>교류 중인 도서관 ${N.partners.length}곳</h3>${N.partners.length?N.partners.map(partner).join(''):'<p class="lp">아직 연결된 도서관이 없어요.</p>'}</div>
+    </div>
+    <div class="lcol">
+      <div class="lcard"><h3>받은 쪽지 ${N.inbox.filter(m=>!m.read).length?`<button class="btn ghost" style="padding:3px 9px;font-size:12px;float:right" data-act="netRead">모두 읽음</button>`:''}</h3>
+        ${N.inbox.length?N.inbox.slice(0,20).map(m=>`<div class="msg${m.read?'':' unread'}"><span class="from">${esc(m.fromName)}</span><span class="when">${ago(m.t)}</span><p>${esc(m.text)}</p></div>`).join(''):'<p class="lp">받은 쪽지가 없어요.</p>'}</div>
+      <div class="lcard"><h3>상호대차 신청 현황</h3>
+        ${N.reqs.length?N.reqs.slice().reverse().slice(0,15).map(r=>`<div class="msg"><span class="from">${esc(r.toName)} → 『${esc(B(r.bookId).t)}』</span><span class="when">${ago(r.t)}</span>
+          <p class="st-${r.status}">${r.status==='wait'?'상대 도서관의 답을 기다리는 중':r.status==='ok'?'수락됨 · 책이 오는 중':'거절됨'}</p></div>`).join(''):'<p class="lp">신청한 상호대차가 없어요.</p>'}</div>
+    </div>`;});
+}
+
 /* ---------- auto save ---------- */
 const SAVE_KEY='btv-save-v1';
 const SV={db:null,ref:null,timer:null,lastJson:'',writing:false,again:false,best:null,checked:false};
@@ -1923,8 +2278,8 @@ function snapshot(){
   if(c){if(c.leaving){truck=truck.concat(c.ret||[]);served++;}
     if(c.loan&&!c.leaving)c.loan.got.forEach(id=>{const b=B(id);if(!shelves[b.main].includes(id))shelves[b.main].push(id);});}
   return{v:1,savedAt:now,libName:S.libName||'',day:S.day,score:S.score,patience:S.patience,streak:S.streak,best:S.best,shelves,out,truck,mustClear:truck.length>=CAP?true:S.mustClear&&truck.length>0,
-    served,used:S.used,stats:S.stats,dayStart:S.dayStart,loans:S.loans,ill:S.ill,
-    rr:{cleaned:S.rr.cleaned,nextIn:Math.max(0,S.rr.next-now),desks:S.rr.desks.map(d=>({left:d.left,trash:d.trash,reader:d.reader?{look:d.reader.look,bookId:d.reader.bookId,elapsed:now-d.reader.start,dur:d.reader.dur}:null}))},
+    served,used:S.used,stats:S.stats,dayStart:S.dayStart,loans:S.loans,ill:S.ill,net:S.net,
+    rr:{cleaned:S.rr.cleaned,nextIn:Math.max(0,S.rr.next-now),desks:S.rr.desks.map(d=>({left:d.left,trash:d.trash,reader:d.reader?{look:d.reader.look,bookId:d.reader.bookId,elapsed:now-d.reader.start,dur:d.reader.dur,trouble:d.reader.trouble||null,cid:d.reader.cid||null}:null})),complaints:S.rr.complaints.slice(-20)},
     vol:{nextIn:Math.max(0,S.vol.next-now),list:S.vol.list.map(x=>({...x,start:x.start-now,until:x.until-now,nextAt:x.nextAt-now}))}};
 }
 function canSave(){return S&&S.started&&!S.over&&S.modal!=='cover';}
@@ -1963,9 +2318,9 @@ function restore(o){
   S.shelves=Array.from({length:11},(_,i)=>take(o.shelves[i]));
   S.truck=take(o.truck);
   // reading room
-  const rr=o.rr||{};S.rr.cleaned=okInt(rr.cleaned,0,99999,0);S.rr.next=now+Math.min(60000,+rr.nextIn||3000);
+  const rr=o.rr||{};S.rr.cleaned=okInt(rr.cleaned,0,99999,0);S.rr.complaints=(Array.isArray(rr.complaints)?rr.complaints:[]).filter(c=>c&&TROUBLE[c.type]).slice(-20).map(c=>({...c,t:now}));S.rr.next=now+Math.min(60000,+rr.nextIn||3000);
   (rr.desks||[]).slice(0,6).forEach((d,i)=>{const D=S.rr.desks[i];D.left=take(d.left);D.trash=(Array.isArray(d.trash)?d.trash:[]).filter(t=>Number.isInteger(t)&&t>=0&&t<3).slice(0,4);
-    if(d.reader&&valid(d.reader.bookId)&&!seen.has(d.reader.bookId)){seen.add(d.reader.bookId);D.reader={look:d.reader.look||lookFor('이용자'),bookId:d.reader.bookId,start:now-(+d.reader.elapsed||0),dur:+d.reader.dur||30000};}});
+    if(d.reader&&valid(d.reader.bookId)&&!seen.has(d.reader.bookId)){seen.add(d.reader.bookId);D.reader={look:d.reader.look||lookFor('이용자'),bookId:d.reader.bookId,start:now-(+d.reader.elapsed||0),dur:+d.reader.dur||30000,trouble:TROUBLE[d.reader.trouble]?d.reader.trouble:null,cid:typeof d.reader.cid==='string'?d.reader.cid:null,tStart:now};}});
   // interlibrary loan
   const ill=o.ill||{};S.ill={inc:(ill.inc||[]).filter(r=>r&&valid(r.bookId)).slice(-20),out:(ill.out||[]).filter(x=>x&&typeof x.title==='string').slice(-20)};
   S.ill.inc.forEach(r=>{if(r.got&&!r.sent)seen.add(r.bookId);});
@@ -1976,9 +2331,10 @@ function restore(o){
   S.loans={};if(o.loans&&typeof o.loans==='object')for(const k in o.loans){const id=+k,l=o.loans[k];if(S.out.includes(id)&&l&&typeof l.who==='string')S.loans[id]={who:l.who.slice(0,20),due:Number.isFinite(l.due)?l.due:S.day,msg:false,ill:!!l.ill};}
   S.out.forEach(id=>{if(!S.loans[id])S.loans[id]={who:maskName(),due:S.day+7};});
   S.used=Object.assign({rec:[],riddle:[],class:[],ill:[]},o.used||{});
-  S.stats=Object.assign({ok:0,bad:0,stars:0,cust:0,helped:0},o.stats||{});S.dayStart=o.dayStart||{score:S.score,...S.stats};
+  S.stats=Object.assign({ok:0,bad:0,stars:0,cust:0,helped:0,calm:0},o.stats||{});S.dayStart=o.dayStart||{score:S.score,...S.stats};
   const vo=o.vol||{};S.vol.next=now+Math.min(120000,+vo.nextIn||40000);
   S.vol.list=(vo.list||[]).slice(0,VOL_MAX).filter(x=>x&&+x.until>0).map(x=>({...x,start:now+(+x.start||0),until:now+(+x.until||0),nextAt:now+Math.max(0,+x.nextAt||3000)}));
+  S.net=cleanNet(o.net);
   S.mustClear=S.truck.length>=CAP;S.started=true;S.scene='desk';
 }
 function showCover(){S.modal='cover';$('#cover').hidden=false;pianoStop();renderCover();findSave();}
@@ -1992,18 +2348,20 @@ function renderCover(){
   else $('#saveInfo').textContent=SV.checked?'저장된 기록이 없어요. 도서관 이름을 정하고 처음부터 시작하세요.':'저장된 기록을 확인하는 중…';
 }
 function coverName(){const v=$('#libNameIn').value.trim().slice(0,14);return v||'북트럭 도서관';}
-function hideCover(){$('#cover').hidden=true;if(S.modal==='cover')S.modal=null;const nb=$('#newBtn');delete nb.dataset.confirm;}
-function coverContinue(){
-  const sv=SV.best;if(!sv)return;const name=$('#libNameIn').value.trim();
-  restore(sv);if(name)S.libName=name.slice(0,14);hideCover();closeModal();
+function hideCover(){$('#coverErr').textContent='';$('#cover').hidden=true;if(S.modal==='cover')S.modal=null;const nb=$('#newBtn');delete nb.dataset.confirm;}
+async function coverContinue(){
+  const sv=SV.best;if(!sv||COVER_BUSY)return;const name=($('#libNameIn').value.trim()||sv.libName||'북트럭 도서관').slice(0,14);
+  const chk=await checkLibName(name,sv.net&&sv.net.pwh);if(!chk)return;
+  restore(sv);S.libName=name;netAfterStart();hideCover();closeModal();
   libSay(`다시 왔구나! ${esc(S.libName||'북트럭 도서관')} ${S.day+1}일차를 이어서 하자.`);render();saveNow();
   toast(`이어서 시작해요 · ${S.day+1}일차 · ${S.score}점`);
   if(S.served>=DAYS[S.day].n)checkDayEnd();
 }
-function coverNew(btn){
+async function coverNew(btn){
   if(SV.best&&!btn.dataset.confirm){btn.dataset.confirm='1';btn.textContent='기록을 지우고 새로 시작할까요?';
     $('#saveInfo').innerHTML='<span class="cover-warn">한 번 더 누르면 저장된 기록이 지워지고 1일차부터 시작해요.</span>';return;}
-  const name=coverName();clearSave();newGame();S.libName=name;S.started=true;hideCover();startDay(0);saveNow();
+  if(COVER_BUSY)return;const name=coverName();const chk=await checkLibName(name,'');if(!chk)return;
+  clearSave();newGame();S.libName=name;S.started=true;netAfterStart();hideCover();startDay(0);saveNow();
 }
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='libNameIn')e.target.dataset.touched='1';});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='libNameIn'&&!e.isComposing){e.preventDefault();(SV.best?coverContinue:()=>coverNew($('#newBtn')))();}});
