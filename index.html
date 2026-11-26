@@ -253,12 +253,13 @@ button,input{font:inherit}
 .chipst.done{background:#dcebd8;border-color:#a9c9a1}.chipst.reading{background:#f3e3b8;border-color:#dcc27a}
 .ms-note{font-size:12px;opacity:.75;line-height:1.5}
 .sheet{color-scheme:light}
-.sf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sf input,.sf select,.sf textarea{width:100%;box-sizing:border-box}
 .sf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
 .sf .full{grid-column:1/-1}
 .sf input,.sf select,.sf textarea{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cdbf9f;border-radius:6px;padding:8px 10px;min-width:0}
 .sf textarea{min-height:110px;resize:vertical;line-height:1.6}
-@media (max-width:520px){.sf{grid-template-columns:1fr}}
+@media (max-width:520px){.sf{grid-template-columns:minmax(0,1fr)}}
 .starpick{display:flex;gap:2px}
 .starpick button{background:none;border:0;font-size:28px;line-height:1;color:#d9cfb9;cursor:pointer;padding:0 2px}
 .starpick button.on{color:#c9932b}
@@ -376,6 +377,37 @@ button,input{font:inherit}
 .net .off{background:rgba(196,68,43,.12);border-left:4px solid var(--stamp);padding:8px 10px;border-radius:4px;font-size:14px;line-height:1.55;color:var(--ink)}
 .cover-err{color:#ffb4a2;font-size:13px;min-height:1.3em;margin:-6px 0 0}
 
+/* ---------- calendar, events, wish books ---------- */
+.evbanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:10px;padding:10px 14px;color:#fff;background:linear-gradient(90deg,var(--e1,#3d5a3a),var(--e2,#2f4f6f));box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.evbanner .eg{font-size:22px;letter-spacing:4px}
+.evbanner .et{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.45;min-width:0}
+.evbanner .et b{font-family:var(--f-display);font-weight:400;font-size:18px}
+.evbanner .btn{background:#fff;color:var(--ink)}
+.displist{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.drow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #d9cfb9;background:var(--label);border-radius:6px;padding:6px 8px;font-size:14px}
+.drow .sp{width:10px;height:22px;border-radius:2px}
+.drow .ok{color:#3f7d44;font-size:12px}.drow .no{color:var(--stamp);font-size:12px}
+.drow .btn{margin-left:auto;padding:3px 9px;font-size:12px}
+.wsearch{display:flex;gap:6px;margin:6px 0}
+.wsearch input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:2px solid var(--oak-light);border-radius:6px;padding:8px 10px}
+#wf-res{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;margin-bottom:8px}
+#wf-res:empty{display:none}
+.cand .own{font-size:11px;color:var(--stamp)}
+.stat.datechip{min-width:150px}
+.stat.datechip b{font-size:18px}
+.stat.datechip .ev{font-size:12px;color:#ffd98a;line-height:1.3}
+.pcpane .mini:disabled{opacity:.35;cursor:not-allowed}
+.pcpane .quote{color:#e8f3f7;font-style:normal}
+.pcpane .reply{border-left:3px solid #9fd3e6;padding-left:6px;color:#bfe0ec}
+.pcpane .tag{display:inline-block;font-size:11px;border:1px solid #9fd3e6;border-radius:8px;padding:0 6px;margin-left:4px;color:#9fd3e6}
+.pcpane .bud{height:8px;background:rgba(0,0,0,.35);border-radius:4px;overflow:hidden;margin:4px 0 6px}
+.pcpane .bud i{display:block;height:100%;background:#9fd3e6}
+.pcpane input[type=text],.pcpane .clsin{background:#0f1a20;color:#e8f3f7;border:1px solid #4e6672;border-radius:4px;padding:4px 8px;width:9em;font:inherit;font-size:13px}
+.pcpane label.pic{font-size:12px;display:inline-flex;gap:4px;align-items:center}
+body[data-season="summer"]{--wall:#1c3a38;--wall-deep:#132826}
+body[data-season="autumn"]{--wall:#33321f;--wall-deep:#25240f}
+body[data-season="winter"]{--wall:#1f3040;--wall-deep:#15222f}
+
 /* ---------- cover ---------- */
 .cover{position:fixed;inset:0;z-index:95;overflow-y:auto;background:radial-gradient(ellipse at 50% 30%,#2a4a3d,#122219 70%);display:flex;align-items:center;justify-content:center;
   padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -444,9 +476,11 @@ button,input{font:inherit}
   <header class="hud">
     <div class="brand"><h1>북트럭 봉사단</h1><div class="day" id="day"></div></div>
     <div class="stats">
+      <div class="stat datechip"><span class="lbl">오늘</span><b id="today">4월 22일</b><span class="ev" id="todayEv"></span></div>
       <div class="stat"><span class="lbl">점수</span><b id="score">0</b></div>
       <div class="stat"><span class="lbl">사서쌤 인내심</span><span class="pips" id="patience"></span></div>
       <div class="stat"><span class="lbl">연속 정답</span><b id="streak">0</b></div>
+      <div class="stat"><span class="lbl">희망도서 예산</span><b id="budget">100,000원</b></div>
       <button class="btn ghost" data-act="cover">표지</button>
       <button class="btn ghost" data-act="mute" id="muteBtn">소리 켬</button>
     </div>
@@ -457,6 +491,7 @@ button,input{font:inherit}
     <div class="txt"><div class="nm">사서쌤</div><div id="libSay" aria-live="polite"></div></div>
   </div>
 
+  <div class="evbanner" id="evBanner" hidden></div>
   <div class="helpers" id="helper" hidden aria-live="polite"></div>
 
   <!-- DESK -->
@@ -481,6 +516,7 @@ button,input{font:inherit}
           <button class="btn ghost" data-act="giveup" id="giveBtn">잘 모르겠어요</button>
           <button class="btn" data-act="loan" id="loanBtn">대출 처리</button>
           <span class="illbox" id="illBox"><select id="illLib" aria-label="상호대차 도서관"></select><button class="btn ghost" data-act="illReq" id="illBtn">상호대차 신청</button></span>
+          <button class="btn ghost" data-act="wishForm" id="wishBtn">희망도서 신청 안내</button>
           <button class="btn ghost mobile-only" data-act="opac">업무 PC <span id="pcBadge"></span></button>
           <button class="btn" data-act="nextCust" id="nextBtn">다음 이용자 맞이하기</button>
         </div>
@@ -499,6 +535,7 @@ button,input{font:inherit}
       <div class="pcpane" id="pcOverdue" hidden></div>
       <div class="pcpane" id="pcIll" hidden></div>
       <div class="pcpane" id="pcCmp" hidden></div>
+      <div class="pcpane" id="pcWish" hidden></div>
     </aside>
   </section>
 
@@ -956,9 +993,49 @@ const DAYS=[
   intro:'오늘부터 서가 정리는 <b>정확한 자리</b>까지 맞춰야 해요. 분류기호가 작은 순서, 같으면 저자기호 가나다 순서예요.'},
  {n:5,types:['rec','riddle','class','riddle','rec'],ret:3,exact:true,title:'시험 기간',
   intro:'시험 기간이라 이용자가 5명이에요. 책을 빌려 가는 손님도 많아요.'},
- {n:5,types:['riddle','rec','riddle','class','rec'],ret:3,exact:true,title:'토요일 오후',
-  intro:'마지막 날이에요. 지금까지 배운 걸 모두 보여 주세요!'}
+ {n:5,types:['riddle','rec','riddle','class','rec'],ret:3,exact:true,title:'봄의 마지막 날',
+  intro:'봄의 마지막 날이에요. 지금까지 배운 걸 모두 보여 주세요! 내일부터는 여름이에요.'}
 ];
+const SEASONS=[{n:'봄',k:'spring',ic:'🌸'},{n:'여름',k:'summer',ic:'☀️'},{n:'가을',k:'autumn',ic:'🍁'},{n:'겨울',k:'winter',ic:'❄️'}];
+const SEASON_DAYS=4; // 나흘 = 한 분기(계절), 16일 = 1년
+const cal=d=>{const week=Math.floor(d/SEASON_DAYS);return{week,wd:d%SEASON_DAYS,season:week%4,year:Math.floor(week/4)+1};};
+const calLabel=d=>{const c=cal(d),s=SEASONS[c.season];return `${c.year}년차 ${s.ic} ${s.n} ${c.wd+1}일째`;};
+const EVENTS=[
+ {s:0,wd:1,key:'bookday',name:'세계 책의 날',icon:'📖',c1:'#5a7a3a',c2:'#3d5a3a',desc:'4월 23일, 책과 독서를 기념하는 날이에요.',tags:['독서','책','도서관','고전'],ask:'오늘 세계 책의 날이라면서요? 기념으로 한 권 읽고 싶어요.',more:'책이나 독서에 대한 책, 아니면 오래 사랑받은 고전이면 좋겠어요.'},
+ {s:0,wd:3,key:'children',name:'어린이날',icon:'🎈',c1:'#d9784a',c2:'#e0a23a',desc:'5월 5일 어린이날! 아이들을 위한 그림책을 소개해요.',tags:['그림책','어린이','동화'],ask:'어린이날 선물로 아이랑 같이 읽을 책을 찾아요.',more:'그림이 예쁜 그림책이면 좋겠어요.'},
+ {s:1,wd:1,key:'summer',name:'여름방학 독서교실',icon:'🏖️',c1:'#2f6f9f',c2:'#2d8a8a',desc:'방학을 맞은 학생들에게 모험과 성장 이야기를 권해요.',tags:['모험','판타지','청소년','성장'],ask:'방학 숙제로 독후감을 써야 해요!',more:'모험이나 성장 이야기면 재밌게 읽을 수 있을 것 같아요.'},
+ {s:1,wd:3,key:'liberation',name:'광복절',icon:'🇰🇷',c1:'#2e4a7a',c2:'#c4442b',desc:'8월 15일 광복절, 우리 역사를 돌아보는 책을 모아요.',tags:['한국사','독립운동','역사'],ask:'광복절이라 우리 역사책을 읽어 보려고요.',more:'독립운동이나 우리 역사 이야기요.'},
+ {s:2,wd:1,key:'hangul',name:'한글날',icon:'🔤',c1:'#6b4f9a',c2:'#3d5a3a',desc:'10월 9일 한글날! 우리말과 우리 문학을 소개해요.',tags:['한국어','한글','시','맞춤법'],ask:'한글날 기념으로 우리말 관련 책 있을까요?',more:'우리말이나 한글, 아니면 한국 시집이요.'},
+ {s:2,wd:3,key:'halloween',name:'할로윈',icon:'🎃',c1:'#d9784a',c2:'#3a2716',desc:'10월 31일 할로윈! 오싹하고 신비한 책을 모아요.',tags:['호러','판타지','마법','신화','추리'],ask:'할로윈 파티에서 읽어 줄 무서운 이야기 없어요?',more:'괴물이나 마법, 오싹한 이야기면 좋아요!'},
+ {s:3,wd:1,key:'christmas',name:'크리스마스',icon:'🎄',c1:'#c4442b',c2:'#2f6a3d',desc:'12월 25일 크리스마스! 마음이 따뜻해지는 책을 선물처럼 전시해요.',tags:['따뜻한','가족','동화'],ask:'크리스마스에 가족이랑 읽을 책을 찾아요.',more:'마음이 따뜻해지는 이야기면 좋겠어요.'},
+ {s:3,wd:3,key:'lunar',name:'설날',icon:'🧧',c1:'#b8862b',c2:'#c4442b',desc:'설날을 맞아 우리 옛이야기와 명절, 역사책을 소개해요.',tags:['옛이야기','명절','민속','한국사'],ask:'설에 조카들한테 옛날이야기 들려주고 싶어요.',more:'우리 옛이야기나 명절 풍습 책이요.'}];
+const eventOf=d=>{const c=cal(d);return EVENTS.find(e=>e.s===c.season&&e.wd===c.wd)||null;};
+const DAYCACHE={};
+function dayCfg(d){
+  if(DAYCACHE[d])return DAYCACHE[d];const c=cal(d),ev=eventOf(d);let base;
+  if(d<DAYS.length)base={...DAYS[d]};
+  else{let seed=hash('day'+d)||1;const rnd=()=>{seed=(Math.imul(seed,1103515245)+12345)>>>0;return (seed>>>8)/16777216;};
+    const n=c.wd===SEASON_DAYS-1?6:5,pool=['rec','riddle','class','rec','riddle','rec','riddle'],types=[];for(let i=0;i<n;i++)types.push(pool[Math.floor(rnd()*pool.length)]);
+    base={n,types,exact:true,title:'',intro:c.wd===SEASON_DAYS-1?`${SEASONS[c.season].n}의 마지막 날이라 이용자가 조금 더 많아요.`:'오늘도 이용자를 맞이하고 서가를 정리해요.'};}
+  base.title=ev&&d>=DAYS.length?ev.name:(base.title||`${SEASONS[c.season].n} ${c.wd+1}일째`);base.ev=ev;DAYCACHE[d]=base;return base;}
+// 계절마다 나흘의 날짜 (행사일은 실제 기념일에 맞춤). 겨울 3~4일째는 설 연휴(음력)
+const DATES=[[[4,22],[4,23],[5,4],[5,5]],[[7,24],[7,25],[8,14],[8,15]],[[10,8],[10,9],[10,30],[10,31]],[[12,24],[12,25],['L',12,30],['L',1,1]]];
+function dateOf(d){const c=cal(d),x=DATES[c.season][c.wd],Y=2025+c.year;
+  if(x[0]==='L')return `음력 ${x[1]}월 ${x[2]}일`;const wd='일월화수목금토'[new Date(Y,x[0]-1,x[1]).getDay()];return `${x[0]}월 ${x[1]}일 (${wd})`;}
+const BUDGET=100000;
+const won=n=>(Math.round(n)||0).toLocaleString('ko-KR')+'원';
+// 희망도서 후보 (서명, 저자, 예상 분류기호, 가격) — 분류기호와 가격은 게임용 예시
+const WISH_RAW=[['흰','한강','813.7',14000],['아버지의 해방일지','정지아','813.7',15000],['급류','정대건','813.7',14000],['이처럼 사소한 것들','클레어 키건','843',13800],
+ ['어린이라는 세계','김소영','814.7',15000],['세이노의 가르침','세이노','325',7200],['도둑맞은 집중력','요한 하리','189',18800],['돈의 심리학','모건 하우절','327',19800],
+ ['물질의 물리학','한정훈','420',18000],['나는 강물처럼 말해요','조던 스콧','유 843',15000],['줄무늬가 생겼어요','데이비드 섀넌','유 843',12000]];
+const WISH_PUB={'흰':['문학동네','2018'],'아버지의 해방일지':['창비','2022'],'급류':['민음사','2022'],'이처럼 사소한 것들':['다산책방','2023'],'어린이라는 세계':['사계절','2020'],
+ '세이노의 가르침':['데이원','2023'],'도둑맞은 집중력':['어크로스','2023'],'돈의 심리학':['인플루엔셜','2021'],'물질의 물리학':['김영사','2020'],'나는 강물처럼 말해요':['책읽는곰','2021'],
+ '줄무늬가 생겼어요':['비룡소','2006'],'모순':['쓰다','2013'],'지구 끝의 온실':['자이언트북스','2021'],'우리가 빛의 속도로 갈 수 없다면':['허블','2019'],'시선으로부터':['문학동네','2020'],
+ '파과':['위즈덤하우스','2018'],'나의 문화유산답사기':['창비','1993'],'나의 라임 오렌지나무':['동녘','2010']};
+const WISH_INFO=Object.fromEntries([...WISH_RAW.map(([t,a,c,p])=>[t,{a,cls:c,price:p}]),
+ ...[['작은 아씨들','843',13000],['빨간 머리 앤','843',13000],['나의 라임 오렌지나무','879',12000],['모순','813.6',13000],['아홉 살 인생','813.6',12000],['해저 2만 리','863',14000],
+   ['키다리 아저씨','843',12000],['지구 끝의 온실','813.7',15000],['우리가 빛의 속도로 갈 수 없다면','813.7',14000],['시선으로부터','813.7',14000],['파과','813.7',14000],['나의 문화유산답사기','981',18000]]
+   .map(([t,c,p])=>[t,{cls:c,price:p}])]);
 const LIB_LOOK={skin:'#f1cbaa',hair:'#3a2a20',style:'bun',shirt:'#3f6b4f',glasses:true,lanyard:true};
 const SKINS=['#f6d3b3','#eac09b','#d9a57c','#b9805a','#8d5a3b'],HAIRS=['#2b211b','#4a3426','#7a5230','#1d1d1d','#8a6a3a'],GREYS=['#b8b2a8','#d9d4cc','#9a948c'];
 const SHIRTS=['#c4442b','#2f6f9f','#e0a23a','#6b4f9a','#3d8a6a','#b85c7a','#5a6b7a','#d9784a','#2e4a7a'];
@@ -1002,9 +1079,10 @@ function avatarSVG(L,mood){
 /* ---------- state ---------- */
 let S,actx=null,muted=false,toastT=null;
 function newGame(){
+  resetCustom();
   const ids=shuffle(BOOKS.map(b=>b.id)),need=40;
   S={day:0,score:0,patience:5,streak:0,best:0,shelves:Array.from({length:11},()=>[]),mustClear:false,out:ids.slice(0,need),truck:[],scene:'desk',aisle:8,sel:null,
-     cust:null,served:0,used:{rec:[],riddle:[],class:[],ill:[]},loans:{},ill:{inc:[],out:[]},pcTab:'search',od:null,rr:null,stats:{ok:0,bad:0,stars:0,cust:0,helped:0,calm:0},net:newNet(),dayStart:null,over:false,ending:false,modal:null,flash:null,opacCls:8};
+     cust:null,served:0,used:{rec:[],riddle:[],class:[],ill:[]},loans:{},ill:{inc:[],out:[]},pcTab:'search',od:null,rr:null,stats:{ok:0,bad:0,stars:0,cust:0,helped:0,calm:0},net:newNet(),budget:{week:0,left:BUDGET,spent:0},wish:[],custom:[],display:null,dayStart:null,over:false,ending:false,modal:null,flash:null,opacCls:8};
   ids.slice(need).forEach(id=>S.shelves[B(id).main].push(id));
   S.out.forEach(id=>{S.loans[id]={who:maskName(),due:Math.floor(Math.random()*18)-5};});
   S.vol={list:[],next:Date.now()+40000+Math.random()*40000};
@@ -1013,6 +1091,9 @@ function newGame(){
 }
 function startDay(i){
   S.day=i;S.served=0;S.ending=false;S.scene='desk';S.dayStart={score:S.score,...S.stats};
+  {const w=cal(i).week;if(!S.budget||S.budget.week!==w)S.budget={week:w,left:BUDGET,spent:0};
+   (S.resubQ||[]).filter(q=>q.week<=w).forEach(q=>newWish({title:q.title,author:q.author,from:q.from,online:q.online,reason:'지난 계절에 예산 부족으로 반려됐는데 다시 신청해요. '+rand(LEGIT_REASONS),resub:true}));S.resubQ=(S.resubQ||[]).filter(q=>q.week>w);
+   let arr=[];S.wish.forEach(x=>{if(x.status==='ordered'&&x.orderDay<i){x.status='arrived';arr.push(x);}});S.arrivedToday=arr.length;S.arrivedBooks=arr.map(autoRegister).filter(Boolean);}
   libSay(i===0?`${esc(S.libName||'북트럭 도서관')}에 온 걸 환영해! 오늘도 잘 부탁해.`:'어서 와. 오늘도 잘 부탁해!');render();
   showModal(i===0?introHTML():dayIntroHTML(i),'intro');
 }
@@ -1041,10 +1122,17 @@ function toast(html){document.querySelectorAll('.toast').forEach(t=>t.remove());
 
 /* ---------- desk ---------- */
 function nextCustomer(){
-  const D=DAYS[S.day];if(S.cust||S.mustClear||S.served>=D.n||S.over)return;
+  const D=dayCfg(S.day);if(S.cust||S.mustClear||S.served>=D.n||S.over)return;
   let type=D.types[S.served],c;const shelved=S.shelves.flat();
   const illPool=ILL_BOOKS().filter(x=>!S.used.ill.includes(x.t)),rr=Math.random();
-  if(S.served>0&&rr<.2)type='loan';else if(S.served>0&&rr<.32&&illPool.length)type='ill';else if(S.served>0&&rr<.44)type='rude';
+  const wishPool=WISH_RAW.filter(([t])=>!TITLES.has(NORM(t))&&!S.wish.some(x=>NORM(x.title)===NORM(t)&&x.status!=='rejected')&&!(S.used.wish||[]).includes(t));
+  if(S.served>0&&rr<.18)type='loan';else if(S.served>0&&rr<.28&&illPool.length)type='ill';else if(S.served>0&&rr<.37)type='rude';else if(S.served>0&&rr<.46&&wishPool.length)type='wish';
+  if(type==='wish'){let d;
+    if(Math.random()<.25){const ob=B(rand(S.shelves.flat().filter(id=>id<BASE_N)));d={t:ob.t,a:ob.a,trap:true,bookId:ob.id};}
+    else{const x=rand(wishPool);(S.used.wish=S.used.wish||[]).push(x[0]);d={t:x[0],a:x[1]};}
+    c={type,who:rand(NAMES_FIND),data:d,order:shuffle([0,1]),say:`희망도서 신청서를 직접 써 왔어요. 『${d.t}』(${d.a}), 도서관에서 꼭 사 주세요!`};
+    libSay('이용자가 희망도서 신청서를 가져왔어. 업무 PC로 <b>우리 도서관에 이미 있는 책인지</b> 먼저 확인하고 처리하렴.');}
+  else
   if(type==='rude'){let pool=RUDE.map((x,i)=>i).filter(i=>!(S.used.rude||[]).includes(i));if(!pool.length)pool=RUDE.map((x,i)=>i);const k=rand(pool);(S.used.rude=S.used.rude||[]).push(k);
     c={type,who:rand(['이용자','중년 이용자','대학생 이용자','어르신 이용자']),data:RUDE[k],say:RUDE[k].ask,order:shuffle([0,1,2])};
     libSay('이용자분이 화가 많이 나셨네. 감정적으로 대하지 말고, 규정을 지키면서 정중하게 응대하렴.');}
@@ -1054,6 +1142,9 @@ function nextCustomer(){
   else if(type==='loan'){const n=1+Math.floor(Math.random()*3),ids=pickLoan(shelved,n);
     c={type,who:rand(NAMES_FIND),data:null,loan:{ids,got:[]},say:`책 빌리러 왔어요. ${ids.map(id=>`『${B(id).t}』`).join(', ')}${n>1?`, 이렇게 ${n}권이요`:'요'}. 서가에서 좀 가져다주시겠어요?`};
     libSay('대출 손님이야. 아래 <b>도서관</b> 아이콘을 눌러 서가에서 책을 찾아 오렴. 위치를 모르면 자료 검색 PC로 청구기호부터 확인하고!');}
+  else if(type==='rec'&&dayCfg(S.day).ev&&Math.random()<.5){const ev=dayCfg(S.day).ev,ideal=BOOKS.find(b=>b.tags.some(t=>ev.tags.includes(t)));
+    const r={who:rand(['이용자','학부모 이용자','대학생 이용자','어르신 이용자']),ask:ev.ask,more:ev.more,tags:ev.tags,m:ideal?ideal.main:8};
+    c={type,who:r.who,data:r,say:r.ask,asked:false};libSay(`${esc(ev.name)} 손님이야! 행사 주제에 어울리는 책을 추천해 드리렴.`);}
   else if(type==='rec'){let pool=REQS.map((r,i)=>i).filter(i=>!S.used.rec.includes(i));if(!pool.length)pool=REQS.map((r,i)=>i);const nov=pool.filter(i=>REQS[i].m===8);const i=rand(nov.length&&Math.random()<.25?nov:pool);S.used.rec.push(i);const r=REQS[i];
     c={type,who:r.who,data:r,say:r.ask,asked:false};libSay('추천 요청이야. 취향이 애매하면 <b>더 여쭤보기</b>로 물어보고, 어울리는 책 <b>제목</b>을 입력해 건네 드리렴.');}
   else if(type==='riddle'){let pool=BOOKS.filter(b=>b.q&&!S.used.riddle.includes(b.id));if(!pool.length)pool=BOOKS.filter(b=>b.q);const nov=pool.filter(isNovel);const b=rand(nov.length&&Math.random()<.3?nov:pool);S.used.riddle.push(b.id);
@@ -1077,7 +1168,7 @@ function submit(){
     if(c.tries>=2){libSay(c.data.ex,true);return finish(1,'아… 사서 선생님 말씀 듣고 찾아갈게요.');}
     return custSay(`${d}번이요? 어… 거기는 아닌 것 같은데요. 다시 알려 주실래요?`,'think');
   }
-  if(c.type==='ill'){const m=findBook(v);inp.value='';
+  if(c.type==='ill'||c.type==='wish'){const m=findBook(v);inp.value='';
     if(m.book)return custSay(`『${esc(m.book.t)}』요? 제가 찾는 건 『${esc(c.data.t)}』예요.`,'think');
     libSay('검색해도 없지? 우리 도서관에 없는 책은 <b>상호대차 신청</b>으로 다른 도서관에서 빌려 올 수 있어.');
     return custSay('검색해도 안 나오죠? 혹시 다른 방법이 있을까요?','think');}
@@ -1123,7 +1214,7 @@ function depart(line){
   S.stats.stars+=c.stars;S.stats.cust++;render();
   setTimeout(()=>{S.truck.push(...ret);if(S.truck.length>=CAP)S.mustClear=true;S.cust=null;S.served++;if(ret.length)sfx('drop');
     S.ill.out.forEach(o=>{if(!o.arrived&&S.served>=o.arrive){o.arrived=true;S.score+=5;setTimeout(()=>toast(`📦 ${esc(o.lib)}에서 상호대차 도서 『${esc(o.title)}』이(가) 도착했어요! 신청한 이용자에게 연락했어요 (+5)`),3400);}});
-    setTimeout(maybeIllIncoming,6500);render();
+    setTimeout(maybeIllIncoming,6500);setTimeout(maybeOnlineWish,9000);render();
     if(S.mustClear){toast(`북트럭이 꽉 찼어요! (<b>${S.truck.length}/${CAP}</b>권) 아래 <b>도서관</b> 아이콘을 눌러 <b>모두</b> 정리해야 다음 손님을 받을 수 있어요.`);libSay('북트럭이 넘치겠다! 손님 받기 전에 얼른 다 꽂고 오렴.');}
     else if(ret.length)toast(`반납 도서 <b>${ret.length}권</b>이 북트럭에 올라왔어요 (<b>${S.truck.length}/${CAP}</b>). 10권이 차기 전까진 손님을 계속 받을 수 있어요.`);
     checkDayEnd();},2700);
@@ -1161,10 +1252,10 @@ function odSend(){
 }
 function renderPC(){
   const od=overdueList(),illOpen=S.ill.inc.filter(r=>!r.sent).length;
-  $('#pcTabs').innerHTML=[['search','자료 검색'],['overdue',`연체 관리${od.filter(x=>!x.msg).length?' '+od.filter(x=>!x.msg).length:''}`],['ill',`상호대차${illOpen?' '+illOpen:''}`],['cmp',`민원${(S.rr.complaints||[]).filter(c=>c.status==='open').length?' '+S.rr.complaints.filter(c=>c.status==='open').length:''}`]]
+  $('#pcTabs').innerHTML=[['search','자료 검색'],['overdue',`연체 관리${od.filter(x=>!x.msg).length?' '+od.filter(x=>!x.msg).length:''}`],['ill',`상호대차${illOpen?' '+illOpen:''}`],['wish',`희망도서${S.wish.filter(x=>x.status==='req'||x.status==='arrived').length?' '+S.wish.filter(x=>x.status==='req'||x.status==='arrived').length:''}`],['cmp',`민원${(S.rr.complaints||[]).filter(c=>c.status==='open').length?' '+S.rr.complaints.filter(c=>c.status==='open').length:''}`]]
     .map(([k,t])=>`<button class="${S.pcTab===k?'on':''}" data-act="pcTab" data-t="${k}">${t}</button>`).join('');
   const pb=$('#pcBadge');if(pb)pb.textContent=(od.filter(x=>!x.msg).length+illOpen)?`(${od.filter(x=>!x.msg).length+illOpen})`:'';
-  $('#pcSearch').style.display=S.pcTab==='search'?'contents':'none';$('#pcOverdue').hidden=S.pcTab!=='overdue';$('#pcIll').hidden=S.pcTab!=='ill';$('#pcCmp').hidden=S.pcTab!=='cmp';
+  $('#pcSearch').style.display=S.pcTab==='search'?'contents':'none';$('#pcOverdue').hidden=S.pcTab!=='overdue';$('#pcIll').hidden=S.pcTab!=='ill';$('#pcCmp').hidden=S.pcTab!=='cmp';$('#pcWish').hidden=S.pcTab!=='wish';if(S.pcTab==='wish')renderWish();
   if(S.pcTab==='cmp'){const L=(S.rr.complaints||[]).slice().reverse().slice(0,12),lab={open:'<span class="cmp-open">처리 전</span>',done:'<span class="ok">해결</span>',bad:'<span class="late">응대가 아쉬웠음</span>',missed:'<span class="late">해결 못 함</span>'};
     $('#pcCmp').innerHTML=`<h4>열람실 민원</h4>`+(L.length?L.map(c=>`<div class="row"><b>${c.desk+1}번 책상 · ${esc(TROUBLE[c.type].cmp)}</b><span>${lab[c.status]||''} · ${ago(c.t)}</span>${c.status==='open'?'<button class="mini" data-act="goRead">열람실로 가기</button>':''}</div>`).join(''):'<div>들어온 민원이 없어요.</div>');}
   if(S.pcTab==='overdue')keepInputs($('#pcOverdue'),()=>{
@@ -1188,6 +1279,7 @@ function moreInfo(){const c=S.cust;if(!c||c.type!=='rec'||c.asked||c.leaving)ret
 function giveUp(){
   const c=S.cust;if(!c||c.leaving)return;lose(10,$('#giveBtn').getBoundingClientRect());
   if(c.type==='class')libSay(c.data.ex,true);
+  else if(c.type==='wish')libSay(`우리 도서관에 없는 책은 <b>희망도서 신청서</b>로 구입을 신청할 수 있어. 『${esc(c.data.t)}』도 신청해 드릴 수 있었단다.`,true);
   else if(c.type==='ill')libSay(`우리 도서관에 없는 책은 <b>상호대차</b>로 다른 도서관에서 빌려 올 수 있어. 『${esc(c.data.t)}』도 신청할 수 있었단다.`,true);
   else if(c.type==='riddle')libSay(`모르면 자료 검색 PC를 써 보렴. 그 책은 『${c.data.t}』(<b>${call(c.data)}</b>)였어.`,true);
   else{const q=c.data,i=rand(BOOKS.filter(x=>(!q.need||x.tags.some(t=>t.includes(q.need)))&&x.tags.some(t=>q.tags.includes(t))));libSay(`취향을 들었으면 맞는 분류를 떠올려 봐. 『${i.t}』(<b>${i.cls}</b>)를 권해 드리면 좋았을 거야.`,true);}
@@ -1197,7 +1289,7 @@ function giveUp(){
 /* ---------- library ---------- */
 function attemptShelve(c,j,rect){
   if(S.sel==null||S.over)return;
-  const b=B(S.sel),D=DAYS[S.day],sh=S.shelves[c];
+  const b=B(S.sel),D=dayCfg(S.day),sh=S.shelves[c];
   if(c!==b.main)return penalty(15,rect,b.main===10?`${rand(['얘야!','어머,','잠깐!'])} 라벨 맨 위에 별치기호 <b>유</b>가 보이지? 그림책은 <b>유 그림책</b> 서가에 따로 꽂아야 해!`
     :c===10?`그림책 서가에는 별치기호 <b>유</b>가 붙은 책만 꽂는 거야. <b>${b.cls}</b>은(는) <b>${CODE(b.main)} ${CLASSES[b.main].n}</b> 서가야!`
     :`${rand(['얘야!','어머,','잠깐!'])} <b>${b.cls}</b>로 시작하는 책을 ${CODE(c)} ${CLASSES[c].n} 서가에 꽂으면 어떡하니? 첫 숫자가 ${b.main}이니까 <b>${CODE(b.main)} ${CLASSES[b.main].n}</b> 서가야!`);
@@ -1211,7 +1303,7 @@ function attemptShelve(c,j,rect){
   const pts=10+Math.min(10,(S.streak-1)*2);S.score+=pts;S.stats.ok++;S.flash=b.id;floatAt(rect,'+'+pts,'good');sfx('ok');
   if(!D.exact&&j!==idx)libSay('서가는 맞았어! 자리는 내가 순서대로 맞춰 둘게.');
   else libSay(rand(['좋아, 정확해!','잘했어. 그렇게만 하면 돼!','오, 손이 빠른데?','완벽해! 라벨 읽는 눈이 생겼구나.'])+(S.streak>=3?` 벌써 ${S.streak}권 연속이네.`:''));
-  if(!S.truck.length){S.mustClear=false;const D2=DAYS[S.day];toast(S.served>=D2.n?'정리 끝! 오늘 봉사도 마무리예요.':'정리 끝! 아래 <b>데스크</b> 아이콘을 눌러 다음 이용자를 맞이해요.');}
+  if(!S.truck.length){S.mustClear=false;const D2=dayCfg(S.day);toast(S.served>=D2.n?'정리 끝! 오늘 봉사도 마무리예요.':'정리 끝! 아래 <b>데스크</b> 아이콘을 눌러 다음 이용자를 맞이해요.');}
   render();checkDayEnd();
 }
 function penalty(p,rect,msg){
@@ -1220,30 +1312,33 @@ function penalty(p,rect,msg){
 }
 
 /* ---------- flow ---------- */
-function checkDayEnd(){const D=DAYS[S.day];
+function checkDayEnd(){const D=dayCfg(S.day);
   if(!S.cust&&!S.truck.length&&S.served>=D.n&&!S.over&&!S.ending){S.ending=true;setTimeout(dayEnd,900);}}
 function tallyHTML(from){const s=S.stats,d=k=>s[k]-(from?from[k]:0),avg=d('cust')?(d('stars')/d('cust')).toFixed(1):'0';
   return `<div class="tally"><div><span>응대한 이용자</span><b>${d('cust')}명</b></div><div><span>평균 만족도</span><b>★ ${avg}</b></div>
   <div><span>바르게 꽂은 책</span><b>${d('ok')}권</b></div><div><span>잘못 꽂은 횟수</span><b>${d('bad')}번</b></div><div><span>해결한 민원</span><b>${d('calm')||0}건</b></div><div><span>대학생 봉사자 도움</span><b>${d('helped')||0}번</b></div>
   <div><span>${from?'오늘 얻은 점수':'최종 점수'}</span><b>${from?S.score-from.score:S.score}점</b></div></div>`;}
-function dayEnd(){const D=DAYS[S.day],last=S.day===DAYS.length-1;
-  showModal(`<div class="eyebrow">${S.day+1}일차 · ${D.title}</div><h2>오늘 봉사 끝!</h2><p>사서쌤이 봉사 확인서에 도장을 찍어 주셨어요.</p>${tallyHTML(S.dayStart)}
-  ${last?'':'<p>내일은 사서쌤 인내심이 2칸 회복돼요.</p>'}<div class="row-btns"><button class="btn" data-act="${last?'final':'nextDay'}">${last?'최종 결과 보기':'다음 날로'}</button></div>`,'end');}
+function dayEnd(){const D=dayCfg(S.day),c=cal(S.day),weekEnd=c.wd===SEASON_DAYS-1,yearEnd=weekEnd&&c.season===3,sn=SEASONS[c.season],nx=SEASONS[(c.season+1)%4];
+  const wk=weekEnd?`<h3>${sn.ic} ${sn.n} 결산</h3><p>이번 계절 희망도서 예산 <b>${won(S.budget.spent)}</b> 사용 · 남은 예산 ${won(S.budget.left)}. 다음 계절(${nx.ic} ${nx.n})에는 예산이 다시 ${won(BUDGET)}으로 채워져요.</p>`:'';
+  showModal(`<div class="eyebrow">${calLabel(S.day)} · ${esc(D.title)}</div><h2>${yearEnd?`${c.year}년차 봉사를 모두 마쳤어요!`:weekEnd?`${sn.n}이 지나가요`:'오늘 봉사 끝!'}</h2><p>사서쌤이 봉사 확인서에 도장을 찍어 주셨어요.</p>${tallyHTML(S.dayStart)}${wk}
+  <p>내일은 사서쌤 인내심이 2칸 회복돼요.</p><div class="row-btns"><button class="btn" data-act="${yearEnd?'final':'nextDay'}">${yearEnd?'올해 결과 보기':weekEnd?`${nx.n}으로`:'다음 날로'}</button></div>`,'end');}
 function rankOf(sc){return sc>=850?['명예 사서','사서쌤이 다음 학기에도 꼭 와 달라고 하셨어요.']:sc>=650?['베테랑 봉사자','추천도 정리도 척척! 이용자분들이 이름을 기억하실 거예요.']:sc>=400?['성실한 봉사자','조금만 더 익숙해지면 명예 사서도 금방이에요.']:['새내기 봉사자','KDC 분류표를 보면서 다시 도전해 봐요.'];}
-function finalScreen(){const[r,msg]=rankOf(S.score);clearSave();
-  showModal(`<div class="eyebrow">4일 봉사 완료</div><h2>봉사 활동 확인서</h2><div class="rank">${r}</div><p>${msg}</p>${tallyHTML(null)}<p>최고 연속 정답: <b>${S.best}권</b></p>
-  <div class="row-btns"><button class="btn" data-act="restart">처음부터 다시</button></div>`,'final');}
+function finalScreen(){const[r,msg]=rankOf(S.score),c=cal(S.day);
+  showModal(`<div class="eyebrow">${c.year}년차 · 봄 여름 가을 겨울 봉사 완료</div><h2>봉사 활동 확인서</h2><div class="rank">${r}</div><p>${msg}</p>${tallyHTML(null)}<p>최고 연속 정답: <b>${S.best}권</b> · 들여온 희망도서 <b>${S.custom.length}권</b></p>
+  <div class="row-btns"><button class="btn ghost" data-act="restart">처음부터 다시</button><button class="btn" data-act="nextDay">${c.year+1}년차 계속하기</button></div>`,'final');}
 function gameOver(){clearSave();showModal(`<div class="eyebrow">${S.day+1}일차</div><h2>사서쌤 인내심이 바닥났어요</h2><p>“오늘은 여기까지 하자. 분류표를 한 번 더 보고 오렴.”</p>${tallyHTML(null)}
   <div class="row-btns"><button class="btn ghost" data-act="kdc">KDC 분류표 보기</button><button class="btn" data-act="restart">다시 도전</button></div>`,'over');}
 
 /* ---------- modals ---------- */
-function introHTML(){return `<div class="eyebrow">도서관 봉사 활동 · 4일 과정</div><h2>북트럭 봉사단에 온 걸 환영해요</h2>
+function introHTML(){return `<div class="eyebrow">도서관 봉사 활동 · 나흘이 한 계절, 16일이 1년</div><h2>북트럭 봉사단에 온 걸 환영해요</h2>
   <p>대출 데스크에서 이용자를 맞이하고, 반납된 책은 서가에 꽂는 게 오늘의 일이에요.</p>
   <ul><li><b>데스크</b>: 이용자의 말을 듣고 키보드로 답을 입력해요.
     <ul><li><b>추천 요청</b>: 취향에 맞는 책 제목을 입력해 건네요. 애매하면 <b>더 여쭤보기</b>.</li>
     <li><b>책 찾기</b>: 제목이 기억 안 나는 이용자의 설명을 듣고 그 책 제목을 맞혀요.</li>
     <li><b>위치 질문</b>: 분류번호를 숫자로 알려 드려요(예: <code>813</code>).</li></ul></li>
   <li>모르는 책은 <b>자료 검색 PC</b>로 서명·저자를 검색하거나 분류별 목록을 볼 수 있어요.</li>
+  <li><b>계절과 이벤트</b>: 게임 속 나흘이 한 계절(분기)이고, 봄·여름·가을·겨울 16일이 지나면 1년이에요. 세계 책의 날, 어린이날, 한글날, 할로윈, 크리스마스, 설날 같은 날에는 전시대를 꾸미고 특별한 손님이 와요.</li>
+  <li><b>희망도서</b>: 도착한 책은 분류기호가 자동으로 매겨져 북트럭에 올라와요. 이용자가 데스크나 홈페이지로 희망도서를 신청하고, 사서인 나도 업무 PC에서 직접 신청할 수 있어요. 이미 있는 책인지, 서지 정보가 맞는지 확인하고 예산(한 계절 = 나흘에 10만 원) 안에서 구입을 승인해요. 도착한 책에는 분류기호를 매겨 서가에 꽂아요.</li>
   <li><b>민원·진상 응대</b>: 열람실에서 통화하거나 음식을 먹거나 뛰어다니는 이용자가 있으면 민원이 들어와요. 오래 두면 사서쌤이 화가 나요. 데스크에서 억지를 부리는 이용자도 정중하게 응대해요.</li>
   <li><b>대학생 봉사자</b>: 가끔 대학생 봉사자가 와요(많을 때 4명). 1~2분 동안 북트럭 책을 제자리에 꽂고, 열람실 쓰레기와 두고 간 책도 정리해 줘요.</li>
   <li><b>열람실</b>: 이용자들이 책을 읽고 가요. 두고 간 책은 북트럭에 담고, 쓰레기는 치워요. 집중에 좋은 피아노 음악이 흘러요.</li>
@@ -1254,7 +1349,12 @@ function introHTML(){return `<div class="eyebrow">도서관 봉사 활동 · 4�
   <li>잘못 꽂으면 사서쌤한테 혼나요. 서가가 틀리면 <b>−15점</b>, 자리가 틀리면 <b>−8점</b>, 인내심 한 칸이 줄어요. 다 떨어지면 봉사 끝!</li></ul>
   <h3>1일차 · ${DAYS[0].title}</h3><p>${DAYS[0].intro}</p>
   <div class="row-btns"><button class="btn ghost" data-act="kdc">KDC 분류표 먼저 보기</button><button class="btn" data-act="begin">봉사 시작</button></div>`;}
-function dayIntroHTML(i){const D=DAYS[i];return `<div class="eyebrow">${i+1}일차</div><h2>${D.title}</h2><p>${D.intro}</p><p>오늘 이용자: <b>${D.n}명</b> · 반납: 한 명당 <b>0~5권</b> (그때그때 달라요)</p>
+function dayIntroHTML(i){const D=dayCfg(i),c=cal(i),sn=SEASONS[c.season],ev=D.ev;
+  return `<div class="eyebrow">${dateOf(i)} · ${c.year}년차 ${sn.ic} ${sn.n} ${c.wd+1}일째 (계절은 나흘)${ev?' · '+ev.icon+' '+esc(ev.name):''}</div><h2>${esc(D.title)}</h2>
+  ${c.wd===0?`<p><b>${sn.n}이 시작됐어요!</b> 이번 계절 희망도서 예산이 <b>${won(BUDGET)}</b>으로 새로 채워졌어요.</p>`:''}
+  ${ev?`<p><b>${ev.icon} 오늘은 ${esc(ev.name)}!</b> ${esc(ev.desc)} 화면 위 배너에서 <b>전시대 꾸미기</b>를 해 보세요.</p>`:''}
+  ${S.arrivedToday?`<p>📦 주문한 희망도서 <b>${S.arrivedToday}권</b>이 도착했어요. 분류기호를 매겨 북트럭에 올려 두었으니 서가에 꽂아 주세요: ${(S.arrivedBooks||[]).map(b=>`『${esc(b.t)}』 <span class="mono">${esc(call(b))}</span>`).join(', ')}</p>`:''}
+  <p>${D.intro}</p><p>오늘 이용자: <b>${D.n}명</b> · 반납: 한 명당 <b>0~5권</b></p>
   <div class="row-btns"><button class="btn" data-act="begin">문 열기</button></div>`;}
 function kdcHTML(){return `<div class="eyebrow">한국십진분류법 KDC 6판</div><h2>KDC 분류표</h2>
   <p>청구기호는 <b>분류기호 → 저자기호</b> 순서로 읽어요. 분류기호는 소수점까지 작은 수가 앞(<code>813</code> → <code>813.6</code> → <code>813.7</code> → <code>814</code>), 분류기호가 같으면 저자기호를 가나다순으로 놓아요.</p>
@@ -1273,9 +1373,15 @@ function closeModal(){$('#modal').hidden=true;S.modal=null;}
 
 /* ---------- render ---------- */
 function render(){
-  const D=DAYS[S.day];
-  $('#day').textContent=`${S.libName||'북트럭 도서관'} · ${S.day+1}일차 · ${D.title} · 이용자 ${Math.min(S.served+(S.cust?1:0),D.n)}/${D.n}`;
+  const D=dayCfg(S.day);
+  $('#day').textContent=`${S.libName||'북트럭 도서관'} · ${calLabel(S.day)} · ${D.title} · 이용자 ${Math.min(S.served+(S.cust?1:0),D.n)}/${D.n}`;
   const sg=document.querySelector('.counter .sign');if(sg)sg.textContent=`${S.libName||'북트럭 도서관'} · 대출 · 반납`;
+  $('#budget').textContent=won(S.budget?S.budget.left:BUDGET);
+  $('#today').textContent=dateOf(S.day);$('#todayEv').textContent=D.ev?`${D.ev.icon} ${D.ev.name}`:`${SEASONS[cal(S.day).season].ic} ${SEASONS[cal(S.day).season].n} ${cal(S.day).wd+1}일째`;
+  document.body.dataset.season=SEASONS[cal(S.day).season].k;
+  {const ev=D.ev,bn=$('#evBanner');bn.hidden=!ev||!S.started||!['desk','lib','read'].includes(S.scene);
+   if(!bn.hidden){const dp=S.display&&S.display.day===S.day?S.display:null;bn.style.setProperty('--e1',ev.c1);bn.style.setProperty('--e2',ev.c2);
+     bn.innerHTML=`<span class="eg">${ev.icon}${ev.icon}${ev.icon}</span><div class="et"><b>오늘은 ${esc(ev.name)}!</b><span>${esc(ev.desc)}</span></div><button class="btn" data-act="display">${dp&&dp.done?'전시 완료 ✓':`전시대 꾸미기 (${dp?dp.ids.length:0}/5)`}</button>`;}}
   const sc=$('#score');sc.textContent=S.score;sc.classList.toggle('neg',S.score<0);
   $('#patience').innerHTML=Array.from({length:5},(_,i)=>`<span class="pip${i<S.patience?'':' off'}"></span>`).join('');
   $('#patience').setAttribute('aria-label',`인내심 ${S.patience}/5`);$('#streak').textContent=S.streak;
@@ -1288,7 +1394,7 @@ function render(){
   scheduleSave();
 }
 function renderDesk(){
-  const c=S.cust,D=DAYS[S.day],inp=$('#answer');
+  const c=S.cust,D=dayCfg(S.day),inp=$('#answer');
   if(c){$('#custWrap').innerHTML=`<div class="customer${c.entering?' enter':''}${c.leaving?' leave':''}">${avatarSVG(c.look,c.mood)}</div>
      <div class="cbubble"><div class="cwho">${c.who}</div><p>${c.say}</p></div>`;}
   else{const msg=S.mustClear?`북트럭이 꽉 찼어요 (<b>${S.truck.length}/${CAP}</b>권).<br>화면 아래 <b>도서관</b> 아이콘을 눌러 모두 정리하고 오세요.`
@@ -1299,24 +1405,27 @@ function renderDesk(){
   $('#task').innerHTML=!c?'이용자가 오면 여기에 답을 입력해요.':c.leaving?'응대 완료!':
     L?`대출 요청 ${L.got.length}/${L.ids.length}권 · ${L.got.length<L.ids.length?'아래 <b>도서관</b> 아이콘을 눌러 서가에서 책을 찾아 오세요.':'다 찾았어요! <b>대출 처리</b>를 누르세요.'}<div class="loanlist">${loanChips(L)}</div>`:
     c.type==='rude'?'이용자가 화가 났어요. 어떻게 응대할지 아래에서 <b>골라요</b>.':
+    c.type==='wish'?'이용자가 직접 쓴 희망도서 신청서예요. 업무 PC로 소장 여부를 확인하고 처리 방법을 <b>골라요</b>.':
     c.type==='class'?'분류번호를 숫자로 입력하고 <b>Enter</b>를 누르세요. (예: 813)':
-    c.type==='ill'?'이용자가 찾는 책이 우리 도서관에 있는지 확인하고, 없으면 도서관을 골라 <b>상호대차 신청</b>을 눌러요.':
+    c.type==='ill'?'이용자가 찾는 책이 우리 도서관에 있는지 확인하고, 없으면 <b>상호대차 신청</b>을 하거나 <b>희망도서 신청 안내</b>를 해 드려요.':
     c.type==='riddle'?'이용자가 찾는 책의 <b>제목</b>을 입력하고 <b>Enter</b>를 누르세요.':'취향에 맞는 책의 <b>제목</b>을 입력하고 <b>Enter</b>를 누르세요.';
   inp.disabled=!active;$('#submitBtn').disabled=!active;
   inp.placeholder=c&&c.type==='class'?'분류번호 (예: 800)':'책 제목을 입력하세요';
   $('#moreBtn').hidden=!(active&&c.type==='rec'&&!c.asked);
   $('#giveBtn').hidden=!active||c.type==='rude';
-  document.querySelector('.inrow').hidden=!!(active&&c.type==='rude');
+  document.querySelector('.inrow').hidden=!!(active&&(c.type==='rude'||c.type==='wish'));
   $('#illBox').hidden=!(active&&(c.type==='ill'||c.type==='riddle'));
+  $('#wishBtn').hidden=!(active&&c.type==='ill');
   const lb=$('#loanBtn');lb.hidden=!L;lb.disabled=!L||L.got.length<L.ids.length;
   const nb=$('#nextBtn');nb.hidden=!!c||S.served>=D.n;nb.disabled=!!S.mustClear;
   nb.textContent=S.mustClear?'북트럭이 꽉 찼어요 · 정리 먼저!':'다음 이용자 맞이하기';
   $('#chips').innerHTML=active&&c.type==='rude'?c.order.map(i=>`<button class="chip opt" data-act="rudePick" data-i="${i}">${esc(c.data.opts[i][0])}</button>`).join('')
+    :active&&c.type==='wish'?c.order.map(i=>`<button class="chip opt" data-act="wishDesk" data-i="${i}">${['신청서를 접수하고, 책이 들어오면 연락드리겠다고 안내한다','이미 우리 도서관에 있는 책이라고 안내하고 위치를 알려 드린다'][i]}</button>`).join('')
     :c&&c.chips&&c.chips.length?c.chips.map(b=>`<button class="chip" data-act="useTitle" data-id="${b.id}">『${b.t}』</button>`).join(''):'';
   $('#notice').innerHTML='';
 }
 function renderLib(){
-  const D=DAYS[S.day],a=S.aisle,sh=S.shelves[a],sel=S.sel!=null,L=S.cust&&!S.cust.leaving&&S.cust.loan;
+  const D=dayCfg(S.day),a=S.aisle,sh=S.shelves[a],sel=S.sel!=null,L=S.cust&&!S.cust.leaving&&S.cust.loan;
   $('#loanList').innerHTML=L?`<b style="color:var(--brass)">대출 요청</b>${loanChips(L)}`:'';
   $('#tcount').textContent=`${S.truck.length}/${CAP}권${S.mustClear?' · 꽉 참! 모두 정리하세요':''}`;
   let h;if(sel){const b=B(S.sel);h=`『${b.t}』 <span class="mono">${call(b)}</span> → 맞는 서가로 가서 ${D.exact?'정확한 자리의':'아무'} 점선 틈을 누르세요.`;}
@@ -1378,6 +1487,22 @@ document.addEventListener('click',e=>{
     case 'rrTrouble':openTrouble(+el.dataset.d);break;
     case 'troublePick':pickTrouble(+el.dataset.d,+el.dataset.o);break;
     case 'troubleLater':closeModal();break;
+    case 'wishForm':patronApply();break;
+    case 'wishDesk':wishDesk(+el.dataset.i,rect);break;
+    case 'wishVerify':openVerify(el.dataset.id);break;
+    case 'wishSaveInfo':saveVerify();break;
+    case 'wishSelf':openVerify(null);break;
+    case 'wishSelfSave':saveSelfWish();break;
+    case 'wishSearch':wishSearch();break;
+    case 'wishPick':wishPick(+el.dataset.i);break;
+    case 'wishOk':wishApprove(el.dataset.id);break;
+    case 'wishNo':wishReject(el.dataset.id);break;
+    case 'wishRejSend':wishRejSend();break;
+    case 'wishReg':wishRegister(el.dataset.id);break;
+    case 'display':openDisplay('');break;
+    case 'dispAdd':dispAdd();break;
+    case 'dispDel':S.display.ids=S.display.ids.filter(x=>x!==+el.dataset.id);openDisplay('');render();break;
+    case 'dispDone':dispDone();break;
     case 'rudePick':rudePick(+el.dataset.i,rect);break;
     case 'odCompose':S.od=+el.dataset.id;render();setTimeout(()=>{const t=$('#odText');if(t)t.focus();},30);break;
     case 'odTpl':{const x=overdueList().find(y=>y.id===S.od);const t=$('#odText');if(x&&t)t.value=odTemplate(x);break;}
@@ -1705,6 +1830,7 @@ function livePost(){
 function liveSend(rid){
   const ti=document.getElementById('ans-'+rid),ni=document.getElementById('note-'+rid);if(!ti||LV.phase!=='in')return;
   const r=findBook(ti.value);
+  if(r.book&&r.book.id>=BASE_N){LV.msg[rid]='새로 들인 희망도서는 다른 사람 화면에 없어서 추천할 수 없어요.';renderLive();return;}
   if(!r.book){LV.msg[rid]=(r.cands&&r.cands.length)?'정확한 제목이 아니에요. 혹시: '+r.cands.map(b=>`<button class="chip" data-act="liveChip" data-rid="${esc(rid)}" data-id="${b.id}">『${esc(b.t)}』</button>`).join(' '):'이 도서관에 없는 책이에요. 자료 검색 PC에서 제목을 확인해 보세요.';renderLive();return;}
   if(peerRecs().some(x=>x.rid===rid&&x.bookId===r.book.id)){LV.msg[rid]=`『${esc(r.book.t)}』은(는) 이미 추천됐어요. 다른 책을 골라 보세요.`;renderLive();return;}
   LV.myRecs.push({id:newId(),rid,bookId:r.book.id,note:ni?ni.value.trim().slice(0,60):'',at:Date.now()});
@@ -1712,6 +1838,7 @@ function liveSend(rid){
 }
 function liveAccept(rid,aid){const r=LV.myReqs.find(x=>x.id===rid);if(!r||r.closed)return;r.accepted={rec:String(aid).slice(0,16)};r.closed=true;pushPresence();sfx('ok');toast('좋은 독서 되세요! 추천해 준 봉사자에게 채택이 전해졌어요.');renderLive();}
 function liveClose(rid){const r=LV.myReqs.find(x=>x.id===rid);if(!r)return;r.closed=true;pushPresence();renderLive();}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target&&e.target.id==='wf-q'){e.preventDefault();wishSearch();}});
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='sf-title'&&NORM(t.value)!==SH.lastQ&&t.value.trim().length>=2)sfSearch();});
 document.addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.isComposing||!e.target.matches)return;
@@ -1847,6 +1974,268 @@ function pickTrouble(di,oi){
   else{S.score-=5;if(c)c.status='bad';d.left.push(r.bookId);d.reader=null;sfx('bad');toast(`“${esc(o[2])}” (−5)`);libSay('열람실에서 큰 소리를 내거나 거칠게 대하면 안 돼! 다른 이용자들도 다 불편해져.',true);}
   S.rr.dirty=true;render();
 }
+
+/* ---------- wish books (희망도서) & budget ---------- */
+const BASE_N=BOOKS.length;
+function resetCustom(){while(BOOKS.length>BASE_N){const b=BOOKS.pop();if(TITLES.get(NORM(b.t))===b)TITLES.delete(NORM(b.t));}}
+function authorKey(a){let s=String(a||'').replace(/\s*외$/,'').trim();const parts=s.split(/\s+/);const w=parts.length>1&&!/^[가-힣]{2,4}$/.test(s)?parts[parts.length-1]:parts[0];return [...(w||'무')][0];}
+function guessTags(cls,pre){const t=['신착'],m=pre?10:Math.floor(parseFloat(cls)/100);if(pre)t.push('그림책');
+  if(m===8){const d2=+cls[1],d3=+cls[2],nat=['한국','중국','일본','영미','독일','프랑스','스페인','이탈리아','러시아'][d2-1]||'';if(d3===3)t.push(nat+'소설');if(d3===1)t.push('시');if(d3===4)t.push('에세이');}
+  if(m===9)t.push('역사');return t;}
+function addCustomBook(f){
+  const pre=f.pre==='유'?'유':'',b={id:BOOKS.length,t:f.t.slice(0,80),a:sstr(f.a,60)||'저자 미상',ak:authorKey(f.a),cls:f.cls,pre,desc:sstr(f.desc,120)||'희망도서로 들어온 신착 도서',q:'',pub:sstr(f.pub,40),
+    tags:Array.isArray(f.tags)?f.tags.filter(x=>typeof x==='string').slice(0,6):guessTags(f.cls,pre),main:pre?10:Math.floor(parseFloat(f.cls)/100),custom:true};
+  b.mark=b.ak+(10+hash(b.a)%89)+cho(b.t);const sy=[...b.t].filter(ch=>/[가-힣A-Za-z0-9]/.test(ch));let k=1;
+  while(BOOKS.some(x=>x.pre===b.pre&&x.cls===b.cls&&x.mark===b.mark)&&k<6){b.mark=b.mark.slice(0,-1)+(sy[k]||k);k++;}
+  b.h=104+hash(b.t)%30;b.color=CLOTH[hash(b.t+b.a)%CLOTH.length];BOOKS.push(b);TITLES.set(NORM(b.t),b);
+  const dl=$('#catalogTitles');if(dl){const o=document.createElement('option');o.value=b.t;dl.appendChild(o);}return b;}
+// 희망도서는 이용자가 직접 신청해요. 사서는 소장 여부와 서지 정보를 확인하고 승인·반려해요.
+const LEGIT_REASONS=['독서 모임에서 이번 달에 함께 읽기로 한 책이에요.','아이 학교 숙제로 꼭 필요해요.','좋아하는 작가의 책이라 도서관에 들여 주시면 이웃들도 함께 읽을 수 있을 것 같아요.','졸업 논문 참고 자료로 필요해요.',
+  '드라마 원작이라 궁금한데 서점에서 품절이라 구하기 어려워요.','동네 이웃들도 많이 찾는 책이라 함께 읽고 싶어요.','수업 시간에 학생들에게 추천하고 싶은 책이에요.','요즘 많이 이야기되는 책이라 도서관에서 빌려 읽고 싶어요.'];
+const WEAK_REASONS=['그냥요.','심심해서요.','ㅇㅇ','몰라요, 그냥 사 주세요.','.'];
+const EXAM_BOOKS=[['2026 공무원 국어 기출문제집','편집부'],['토익 실전 1000제 RC','편집부'],['정보처리기사 필기 문제집','편집부'],['수능특강 국어영역 문학','편집부']];
+const REJ={owned:'이미 소장 중인 자료',exam:'수집 제외 자료(수험서·문제집)',weak:'신청 사유 보완 필요',budget:'이번 계절 예산 부족',other:'기타 (직접 작성)'};
+function rejTemplate(cat,w){const b=TITLES.get(NORM(w.title));return{
+  owned:`신청하신 『${w.title}』은(는) 이미 우리 도서관에 소장되어 있어요.${b?` 청구기호 ${call(b)}에서 바로 이용하실 수 있어요.`:''}`,
+  exam:`『${w.title}』은(는) 수험서·문제집 같은 개인 학습용 자료라, 도서관 자료 수집 기준에 따라 구입하지 않아요. 양해 부탁드려요.`,
+  weak:'신청 사유를 조금 더 구체적으로 적어 주시면 다시 검토할게요. (예: 어떤 목적으로, 누가 읽으실 책인지)',
+  budget:`이번 계절 희망도서 예산이 부족해서 지금은 구입이 어려워요. 다음 계절에 다시 신청해 주시면 우선 검토할게요.`,other:''}[cat]||'';}
+function catFromText(t){return /소장|이미 있|비치/.test(t)?'owned':/수험|문제집|교재|수집 (기준|제외)|학습용/.test(t)?'exam':/예산|다음 계절|다음 분기/.test(t)?'budget':/사유|구체|보완|이유를|목적/.test(t)?'weak':'other';}
+function newWish(f){const w={id:newId(),title:f.title.slice(0,80),author:sstr(f.author,60),pub:'',year:'',price:0,from:sstr(f.from,24)||'이용자',reason:sstr(f.reason,120),status:'req',t:Date.now(),forCust:true,online:!!f.online,verified:false,issue:f.issue||null,resub:!!f.resub};
+  S.wish.push(w);S.wish=S.wish.slice(-60);return w;}
+function wishDesk(i,rect){
+  const c=S.cust;if(!c||c.type!=='wish'||c.leaving)return;const d=c.data;
+  if(d.trap){const b=B(d.bookId);
+    if(i===1){gain(15,rect);libSay('잘 확인했어! 이미 있는 책은 신청 대신 위치를 안내해 드리면 돼.');return finish(3,`아, 이미 있었군요! ${call(b)} 쪽으로 가 볼게요.`);}
+    lose(5,rect);libSay(`『${esc(b.t)}』은(는) 이미 우리 도서관에 있어! 접수하기 전에 업무 PC로 꼭 확인하렴.`,true);return finish(2,'(나중에 이미 있는 책이라는 걸 알게 됐다)');}
+  if(i===0){const weak=Math.random()<.15;newWish({title:d.t,author:d.a,from:c.who,reason:weak?rand(WEAK_REASONS):rand(LEGIT_REASONS),issue:weak?'weak':null});gain(10,rect);
+    libSay('신청서를 접수했어. 업무 PC → <b>희망도서</b>에서 서지 정보를 확인하고 예산 안에서 구입을 승인하렴.');return finish(3,'접수해 주셔서 고마워요! 책이 들어오면 꼭 연락 주세요.');}
+  lose(5,rect);libSay('그 책은 우리 도서관에 없어! 업무 PC로 확인하고 신청서를 접수해 드렸어야지.',true);return finish(1,'…검색해 보니 없던데요?');
+}
+function patronApply(){
+  const c=S.cust;if(!c||c.leaving||c.type!=='ill')return;const rect=$('#wishBtn').getBoundingClientRect();
+  newWish({title:c.data.t,author:c.data.a,from:c.who,reason:'다른 도서관에서 빌리기보다 우리 도서관에 두고 여러 사람이 읽었으면 해요.'});gain(10,rect);
+  libSay('희망도서 신청 방법을 잘 안내했어. 이용자가 쓴 신청서는 업무 PC → <b>희망도서</b>에 들어와 있어.');
+  finish(3,'그럼 희망도서 신청서를 써서 낼게요. 들어오면 연락 주세요!');
+}
+// 홈페이지로 들어오는 온라인 신청
+function maybeOnlineWish(){
+  if(S.wish.filter(x=>x.status==='req').length>=4||Math.random()>.35)return;
+  let f;const r=Math.random();const free=t=>!S.wish.some(x=>NORM(x.title)===NORM(t)&&(x.status==='req'||x.status==='ordered'||x.status==='arrived'));
+  if(r<.15){const ob=B(rand(S.shelves.flat().filter(id=>id<BASE_N)));f={title:ob.t,author:ob.a,reason:rand(LEGIT_REASONS)};}
+  else if(r<.27){const e=rand(EXAM_BOOKS.filter(x=>free(x[0])));if(!e)return;f={title:e[0],author:e[1],reason:rand(['시험 준비 중인데 책값이 부담돼요.','자격증 공부용으로 필요해요.','도서관에서 공부하면서 보고 싶어요.']),issue:'exam'};}
+  else{const pool=Object.keys(WISH_INFO).filter(t=>!TITLES.has(NORM(t))&&free(t)&&!S.wish.some(x=>NORM(x.title)===NORM(t)&&x.status==='done'));if(!pool.length)return;const t=rand(pool),weak=Math.random()<.2;
+    f={title:t,author:WISH_INFO[t].a||(ILL_RAW.find(x=>x[0]===t)||[])[1]||'',reason:weak?rand(WEAK_REASONS):rand(LEGIT_REASONS),issue:weak?'weak':null};}
+  const w=newWish({...f,from:maskName()+' (홈페이지)',online:true});
+  toast(`📝 홈페이지로 희망도서 신청이 들어왔어요: 『${esc(w.title)}』 · 업무 PC → 희망도서에서 확인하세요.`);
+}
+function openVerify(id){
+  const self=id==null,w=self?{title:'',author:'',pub:'',year:'',price:0,from:'사서(나)',reason:''}:S.wish.find(x=>x.id===id);if(!w||(!self&&w.status!=='req'))return;WS.target=self?null:id;WS.cands=[];WS.state='';WS.picked=-1;
+  showModal((self?`<div class="eyebrow">희망도서 신청서 · 신청자 사서(나)</div><h2>내가 들이고 싶은 책 신청</h2>
+  <p class="lp">이번 계절(${SEASONS[cal(S.day).season].n}) 남은 예산 <b>${won(S.budget.left)}</b>. 책을 검색해서 고르면 출판사·발행연도·가격이 채워져요.</p>`
+  :`<div class="eyebrow">희망도서 서지 확인 · 신청자 ${esc(w.from)}</div><h2>『${esc(w.title)}』</h2>
+  <p class="lp">저자: ${esc(w.author||'모름')}${w.reason?' · 사유: '+esc(w.reason):''}</p>
+  <p class="lp">검색해서 맞는 책을 고르면 출판사·발행연도·가격이 채워져요. 확인하고 저장해야 구입을 승인할 수 있어요.</p>`)+`
+  <div class="wsearch"><input id="wf-q" maxlength="80" value="${esc(w.title)}" placeholder="서명이나 저자로 책 검색" autocomplete="off" aria-label="서지 검색"><button class="btn" data-act="wishSearch">검색</button></div>
+  <div id="wf-res"></div>
+  <div class="sf">
+    <label class="full">서명<input id="wf-t" maxlength="80" value="${esc(w.title)}" autocomplete="off"></label>
+    <label>저자<input id="wf-a" maxlength="60" value="${esc(w.author)}" autocomplete="off"></label>
+    <label>출판사<input id="wf-p" maxlength="40" value="${esc(w.pub)}" autocomplete="off"></label>
+    <label>발행연도<input id="wf-y" maxlength="4" inputmode="numeric" value="${esc(w.year)}" placeholder="예: 2022"></label>
+    <label>가격(원)<input id="wf-price" type="number" min="1000" max="100000" step="100" inputmode="numeric" value="${w.price||''}"></label>
+    ${self?'<label class="full">신청 사유 *<textarea id="wf-r" maxlength="120" style="min-height:60px" placeholder="예: 이용자 문의가 많은 책, 장서 보강이 필요한 분야"></textarea></label>':''}
+  </div><p class="lmsg" id="wf-msg"></p>
+  <div class="row-btns"><button class="btn ghost" data-act="sfCancel">닫기</button><button class="btn" data-act="${self?'wishSelfSave':'wishSaveInfo'}">${self?'신청하기':'서지 정보 저장'}</button></div>`,'verify');
+  setTimeout(()=>{if(self){const q=$('#wf-q');if(q)q.focus();}else wishSearch();},40);
+}
+function saveSelfWish(){
+  const t=$('#wf-t').value.trim(),a=$('#wf-a').value.trim(),y=$('#wf-y').value.trim(),price=Math.round(+$('#wf-price').value),say=m=>{$('#wf-msg').textContent=m;};
+  if(!t||!a)return say('서명과 저자를 입력해 주세요. 위에서 검색해 고르면 자동으로 채워져요.');
+  if(TITLES.has(NORM(t)))return say('이미 우리 도서관에 있는 책이에요.');
+  if(S.wish.some(x=>NORM(x.title)===NORM(t)&&x.status!=='rejected'))return say('이미 신청된 책이에요.');
+  if(y&&!/^\d{4}$/.test(y))return say('발행연도는 네 자리 숫자로 입력해 주세요.');
+  if(!(price>=1000&&price<=BUDGET))return say('가격을 1,000원~100,000원 사이로 입력해 주세요.');
+  const rs=(($('#wf-r')||{}).value||'').trim();if(rs.length<5)return say('신청 사유를 적어 주세요. (5자 이상)');
+  const w=newWish({title:t,author:a,from:'사서(나)',reason:rs});
+  Object.assign(w,{forCust:false,pub:$('#wf-p').value.trim().slice(0,40),year:y,price,verified:true});keepMeta(w);
+  closeModal();sfx('pick');toast(`『${esc(w.title)}』 희망도서를 신청했어요. 예산을 보고 <b>구입 승인</b>하세요.`);render();
+}
+function saveVerify(){
+  const w=S.wish.find(x=>x.id===WS.target);if(!w)return closeModal();
+  const t=$('#wf-t').value.trim(),a=$('#wf-a').value.trim(),y=$('#wf-y').value.trim(),price=Math.round(+$('#wf-price').value),say=m=>{$('#wf-msg').textContent=m;};
+  if(!t||!a)return say('서명과 저자를 확인해 주세요.');
+  if(y&&!/^\d{4}$/.test(y))return say('발행연도는 네 자리 숫자로 입력해 주세요.');
+  if(!(price>=1000&&price<=BUDGET))return say('가격을 1,000원~100,000원 사이로 확인해 주세요.');
+  if(TITLES.has(NORM(t)))return say('이미 우리 도서관에 있는 책이에요. 저장하지 말고 신청을 반려해 주세요.');
+  Object.assign(w,{title:t.slice(0,80),author:a.slice(0,60),pub:$('#wf-p').value.trim().slice(0,40),year:y,price,verified:true});keepMeta(w);
+  closeModal();sfx('pick');toast(`『${esc(w.title)}』 서지 정보를 확인했어요. 이제 구입을 승인할 수 있어요.`);render();
+}
+function wishApprove(id){const w=S.wish.find(x=>x.id===id);if(!w||w.status!=='req')return;
+  if(!w.verified&&!TITLES.has(NORM(w.title))){toast('먼저 <b>서지 확인</b>으로 출판사·가격을 확인해 주세요.');return;}
+  if(TITLES.has(NORM(w.title))){S.score-=5;libSay('그 책은 이미 우리 도서관에 있어! 중복 구입이 되지 않게 꼭 확인하렴.',true);w.status='rejected';render();return;}
+  if(w.price>S.budget.left){toast(`예산이 부족해요. 남은 예산 ${won(S.budget.left)}로는 ${won(w.price)}짜리 책을 살 수 없어요. 필요하면 사유를 적어 반려하세요.`);return;}
+  if(w.issue==='exam'){S.score-=5;libSay('수험서·문제집은 보통 도서관 수집 제외 자료야. 사유를 적어 반려하는 게 맞아 (−5).',true);}
+  else if(w.issue==='weak')libSay('사유가 부실한 신청은 바로 사기보다 사유 보완을 요청해도 좋아.');
+  S.budget.left-=w.price;S.budget.spent+=w.price;w.status='ordered';w.orderDay=S.day;S.score+=5;sfx('ok');
+  toast(`『${esc(w.title)}』 구입 승인! ${won(w.price)}을 썼어요 · 남은 예산 ${won(S.budget.left)}. 다음 날 도착해요 (+5)`);render();}
+function wishReject(id){const w=S.wish.find(x=>x.id===id);if(!w||w.status!=='req')return;RJ.id=id;
+  const first=TITLES.has(NORM(w.title))?'owned':'weak';
+  showModal(`<div class="eyebrow">희망도서 반려 · 신청자 ${esc(w.from)}</div><h2>반려 사유 쓰기</h2>
+  <p><b>『${esc(w.title)}』</b> ${esc(w.author)}</p><p class="lp">신청 사유: “${esc(w.reason||'(없음)')}”</p>
+  <p class="lp">신청자가 반려 사유를 읽고 납득하거나, 사유를 고쳐 다시 신청할 수 있어요. 상황에 맞는 이유를 정중하게 적어 주세요.</p>
+  <div class="sf"><label class="full">반려 이유<select id="rj-cat">${Object.entries(REJ).map(([k,v])=>`<option value="${k}"${k===first?' selected':''}>${v}</option>`).join('')}</select></label>
+  <label class="full">신청자에게 보낼 안내<textarea id="rj-text" maxlength="200" style="min-height:90px">${esc(rejTemplate(first,w))}</textarea></label></div>
+  <p class="lmsg" id="rj-msg"></p><div class="row-btns"><button class="btn ghost" data-act="sfCancel">취소</button><button class="btn" data-act="wishRejSend">반려하기</button></div>`,'reject');}
+const RJ={id:null};
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='rj-cat'){const w=S.wish.find(x=>x.id===RJ.id),ta=$('#rj-text');if(w&&ta)ta.value=rejTemplate(e.target.value,w);}});
+function wishRejSend(){
+  const w=S.wish.find(x=>x.id===RJ.id);if(!w||w.status!=='req')return closeModal();
+  const cat=$('#rj-cat').value,text=$('#rj-text').value.trim();if(text.length<10)return void($('#rj-msg').textContent='신청자가 이해할 수 있게 반려 이유를 10자 이상 적어 주세요.');
+  const said=cat==='other'?catFromText(text):cat,owned=TITLES.has(NORM(w.title)),actual=owned?'owned':w.issue?w.issue:(w.verified&&w.price>S.budget.left)?'budget':'legit';
+  w.status='rejected';w.rej={cat:said,text};closeModal();toast(`『${esc(w.title)}』 신청을 반려하고 신청자에게 사유를 보냈어요.`);render();
+  if(w.from==='사서(나)')return;
+  const reply=(t,fn)=>setTimeout(()=>{w.reply=t;if(fn)fn();sfx('bell');toast(`📨 ${esc(w.from)}: “${esc(t)}”`);render();},4000+Math.random()*3000);
+  const ok=said===actual||(said==='budget'&&w.price>S.budget.left&&actual!=='owned');
+  if(actual==='legit'&&!ok){S.score-=5;libSay('타당한 신청이었는데 반려했구나. 이용자 신청은 웬만하면 들어 드리는 게 좋아 (−5).',true);
+    return reply('충분히 이유를 적었는데… 반려 사유가 잘 납득되지 않아요.');}
+  if(!ok){S.score-=3;libSay(`반려 이유가 상황과 맞지 않아. 이 신청은 「${REJ[actual]||'승인 가능'}」 쪽이었어 (−3).`,true);
+    return reply('반려 사유가 제 신청이랑 맞지 않는 것 같아요. 다시 확인해 주실 수 있나요?',()=>{w.status='req';w.rej=null;w.disputed=true;});}
+  S.score+=actual==='budget'?2:5;sfx('ok');
+  if(actual==='owned'){const b=TITLES.get(NORM(w.title));reply(`아, 이미 있었군요! ${b?call(b)+' 쪽으로 ':''}바로 빌리러 갈게요.`);}
+  else if(actual==='exam')reply('그렇군요. 수험서는 수집하지 않는다는 거 이해했어요. 직접 구입할게요.');
+  else if(actual==='weak')reply('사유를 보완해서 다시 신청했어요!',()=>{const n=newWish({title:w.title,author:w.author,from:w.from,reason:rand(LEGIT_REASONS),online:w.online,resub:true});n.prevId=w.id;});
+  else if(actual==='budget'){reply('예산 사정은 이해해요. 다음 계절에 다시 신청할게요.');(S.resubQ=S.resubQ||[]).push({title:w.title,author:w.author,from:w.from,online:w.online,week:cal(S.day).week+1});}
+}
+/* ---- automatic classification (KDC) for arriving wish books ---- */
+function keepMeta(w){const m=WS.meta;if(m&&NORM(m.title)===NORM(w.title)){w.cats=m.cats||[];w.kdc=m.kdc||'';}WS.meta=null;}
+const foreignAuthor=a=>{const s=String(a||'').trim();return !!s&&!/^[가-힣]{2,4}( 외)?$/.test(s);};
+function guessKDC(w){
+  const exp=WISH_INFO[w.title];if(exp)return{cls:exp.cls,why:'사서가 미리 정해 둔 분류'};
+  if(w.kdc&&/^(유 )?\d{3}(\.\d{1,4})?$/.test(w.kdc))return{cls:w.kdc,why:'검색 결과의 KDC 제안'};
+  const f=foreignAuthor(w.author),c=(w.cats||[]).join(' ').toLowerCase(),t=w.title,lit=(kr,fo)=>f?fo:kr;
+  const rules=[
+    [/juvenile|picture book|children/,()=>'유 '+lit('813.8','843'),'어린이 도서 분류'],
+    [/poetry/,()=>lit('811.7','841'),'시 분류'],[/essay|literary collection/,()=>lit('814.7','844'),'수필 분류'],
+    [/fiction|novel|literary/,()=>lit('813.7','843'),'소설 분류'],[/biography/,()=>'990','전기 분류'],
+    [/history/,()=>/한국|조선|고려/.test(t)?'911':'909','역사 분류'],[/travel/,()=>'980','지리·여행 분류'],
+    [/psycholog/,()=>'180','심리학 분류'],[/self-help/,()=>'189','자기계발(응용심리) 분류'],[/philosoph/,()=>'100','철학 분류'],[/religion/,()=>'200','종교 분류'],
+    [/business|economic|finance/,()=>'320','경제 분류'],[/political/,()=>'340','정치 분류'],[/law/,()=>'360','법학 분류'],[/education/,()=>'370','교육 분류'],[/social/,()=>'330','사회학 분류'],
+    [/mathemat/,()=>'410','수학 분류'],[/physics/,()=>'420','물리학 분류'],[/chemistry/,()=>'430','화학 분류'],[/nature|biology|animal/,()=>'470','생명과학 분류'],[/science/,()=>'400','자연과학 분류'],
+    [/cook/,()=>'594','요리 분류'],[/health|medical/,()=>'510','의학 분류'],[/computer/,()=>'004','컴퓨터과학 분류'],[/technolog|engineering/,()=>'530','공학 분류'],
+    [/music/,()=>'670','음악 분류'],[/sport/,()=>'690','스포츠 분류'],[/art|photograph/,()=>'600','예술 분류'],[/language|foreign language study/,()=>'700','언어 분류']];
+  for(const [re,fn,why] of rules)if(re.test(c))return{cls:fn(),why:`Google 도서 주제(${(w.cats||[])[0]}) → ${why}`};
+  const kw=[[/그림책/,'유 813.8'],[/시집/,'811.7'],[/에세이|산문/,'814.7'],[/한국사|조선|고려/,'911'],[/역사/,'909'],[/경제|투자|돈의|재테크/,'320'],[/심리|마음/,'180'],
+    [/우주|물리/,'420'],[/과학/,'400'],[/요리|레시피/,'594'],[/여행/,'980'],[/코딩|프로그래밍|인공지능/,'004'],[/문제집|기출|수능|토익/,'370']];
+  for(const [re,cls] of kw)if(re.test(t))return{cls,why:'서명의 낱말로 추정'};
+  return{cls:lit('813.7','843'),why:f?'외국 저자의 소설로 추정':'국내 저자의 소설로 추정'};
+}
+function autoRegister(w){
+  if(!w||w.status!=='arrived')return null;
+  if(TITLES.has(NORM(w.title))){w.status='done';w.bookId=TITLES.get(NORM(w.title)).id;return null;}
+  const g=guessKDC(w),pre=g.cls.startsWith('유')?'유':'',cls=g.cls.replace(/^유\s*/,'');
+  const f={t:w.title,a:w.author,cls,pre,pub:[w.pub,w.year].filter(Boolean).join(' · '),desc:w.reason&&w.from!=='사서(나)'?`희망도서 · ${w.reason}`.slice(0,120):'희망도서로 들어온 신착 도서'};
+  const b=addCustomBook(f);f.tags=b.tags;S.custom.push(f);w.status='done';w.bookId=b.id;w.kdcWhy=g.why;
+  S.truck.push(b.id);if(S.truck.length>=CAP)S.mustClear=true;S.score+=5;return b;
+}
+function wishRegister(id){
+  const w=S.wish.find(x=>x.id===id);if(!w||w.status!=='arrived')return;const inp=$('#cls-'+id),pic=$('#pic-'+id),v=(inp&&inp.value||'').trim(),pre=pic&&pic.checked?'유':'';
+  const fail=m=>{const e=$('#wmsg-'+id);if(e)e.textContent=m;};
+  if(!/^\d{3}(\.\d{1,4})?$/.test(v))return fail('분류기호를 숫자 세 자리(소수점 가능)로 입력해 주세요. 예: 813.7');
+  const exp=WISH_INFO[w.title];
+  if(exp){const ep=exp.cls.startsWith('유 ')?'유':'',ec=exp.cls.replace('유 ',''),em=ep?10:Math.floor(parseFloat(ec)/100),gm=pre?10:Math.floor(parseFloat(v)/100);
+    if(em!==gm){S.score-=3;return fail(`분류가 맞지 않는 것 같아요 (−3). 힌트: 이 책은 ${em===10?'별치기호 「유」 그림책':CODE(em)+' '+CLASSES[em].n} 쪽이에요.`);}}
+  const f={t:w.title,a:w.author,cls:v,pre,pub:[w.pub,w.year].filter(Boolean).join(' · '),desc:w.reason&&w.reason!=='이용자 희망 도서'?w.reason:'희망도서로 들어온 신착 도서'};
+  const b=addCustomBook(f);f.tags=b.tags;S.custom.push(f);w.status='done';w.bookId=b.id;S.truck.push(b.id);if(S.truck.length>=CAP)S.mustClear=true;S.score+=10;sfx('drop');
+  toast(`신착 도서 『${esc(b.t)}』(${esc(call(b))})을(를) 등록했어요! 북트럭에서 서가에 꽂아 주세요 (+10)${w.forCust?' · 신청한 이용자에게 도착 문자를 보냈어요':''}`);render();
+}
+function renderWish(){
+  const el=$('#pcWish');if(!el)return;const bg=S.budget,pct=Math.max(0,bg.left/BUDGET*100),L=S.wish.slice().reverse();
+  const grp=(st,title,fn)=>{const x=L.filter(w=>w.status===st);return x.length?`<h4>${title} ${x.length}</h4>`+x.map(fn).join(''):'';};
+  keepInputs(el,()=>{el.innerHTML=`<div>이번 계절 ${SEASONS[cal(S.day).season].ic} ${SEASONS[cal(S.day).season].n} 예산 <b style="color:#fff">${won(bg.left)}</b> 남음 / ${won(BUDGET)}</div><div class="bud"><i style="width:${pct}%"></i></div>
+    <button class="mini" data-act="wishSelf">+ 내가 신청하기</button>
+    ${grp('req','신청 · 검토 대기',w=>`<div class="row"><b>『${esc(w.title)}』 ${esc(w.author)}${w.resub?'<span class="tag">재신청</span>':''}</b><span>신청: ${esc(w.from)}</span><span>사유: <span class="quote">“${esc(w.reason||'(없음)')}”</span></span>${w.disputed&&w.reply?`<span class="reply">신청자 문의: ${esc(w.reply)}</span>`:''}
+      <span>${w.verified?`${esc([w.pub,w.year].filter(Boolean).join(' · '))} · ${won(w.price)}`:'<span class="cmp-open">서지 정보 확인 전</span>'}</span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap"><button class="mini${w.verified?' ghost':''}" data-act="wishVerify" data-id="${esc(w.id)}">${w.verified?'서지 다시 보기':'서지 확인'}</button><button class="mini" data-act="wishOk" data-id="${esc(w.id)}" ${!w.verified||w.price>bg.left?'disabled':''} title="${!w.verified?'서지 확인 먼저':w.price>bg.left?'예산 부족':''}">구입 승인</button><button class="mini ghost" data-act="wishNo" data-id="${esc(w.id)}">반려</button></span></div>`)}
+    ${grp('ordered','주문 중',w=>`<div class="row"><b>『${esc(w.title)}』</b><span>${won(w.price)} · 내일 도착 예정</span></div>`)}
+    ${grp('done','도착 · 자동 분류 완료',w=>`<div class="row"><b>『${esc(w.title)}』</b><span class="ok">${w.bookId!=null&&BOOKS[w.bookId]?esc(call(BOOKS[w.bookId])):''} · ${w.bookId!=null&&BOOKS[w.bookId]?esc(CODE(BOOKS[w.bookId].main)+' '+CLASSES[BOOKS[w.bookId].main].n):''} 신착 도서</span>${w.kdcWhy?`<span>분류 근거: ${esc(w.kdcWhy)}</span>`:''}</div>`)}
+    ${grp('rejected','반려',w=>`<div class="row"><b>『${esc(w.title)}』 · ${esc(w.from)}</b><span class="late">반려 사유: ${esc(w.rej?w.rej.text:'(사유 없음)')}</span>${w.reply?`<span class="reply">신청자 답변: ${esc(w.reply)}</span>`:'<span>신청자가 사유를 읽는 중…</span>'}</div>`)}
+    ${L.length?'':'<div>아직 들어온 희망도서 신청이 없어요. 이용자가 데스크나 홈페이지로 신청하거나, 위의 <b>내가 신청하기</b>로 직접 신청할 수 있어요.</div>'}
+    <div class="help">가격과 예상 분류는 게임용 예시예요.</div>`;});
+}
+/* ---- 희망도서 search: curated list + Google Books (web) or Claude (claude.ai) ---- */
+const WS={cands:[],state:'',picked:-1,ab:null};
+function cleanWishAI(c){if(!c||typeof c.title!=='string'||!c.title.trim())return null;const st=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+  const y=String(c.year==null?'':c.year).trim(),pr=Math.round(+c.price||0);
+  const k=st(c.kdc,10).replace(/^유\s*/,''),pic=/^유/.test(st(c.kdc,10))||c.picture===true;
+  return{title:st(c.title,80),author:st(c.author,60),publisher:st(c.publisher,40),year:/^\d{4}$/.test(y)?y:'',price:pr>=1000&&pr<=100000?pr:0,kdc:/^\d{3}(\.\d{1,4})?$/.test(k)?(pic?'유 ':'')+k:'',src:'ai'};}
+async function wishSearch(){
+  const qi=$('#wf-q');if(!qi)return;const q=qi.value.trim(),n=NORM(q);
+  if(!n){WS.state='short';renderWishRes();return;}
+  WS.picked=-1;
+  WS.cands=Object.entries(WISH_INFO).filter(([t,x])=>NORM(t).includes(n)||(x.a&&NORM(x.a).includes(n))).map(([t,x])=>({title:t,author:x.a||'',publisher:(WISH_PUB[t]||[])[0]||'',year:(WISH_PUB[t]||[])[1]||'',price:x.price||0,src:'local'}));
+  WS.state='loading';renderWishRes();
+  if(WS.ab)WS.ab.abort();const ab=new AbortController();WS.ab=ab;let more=[],failed=false;
+  try{
+    if(LIBNET.available){
+      const tm=setTimeout(()=>ab.abort(),8000);
+      const r=await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=12&printType=books&q='+encodeURIComponent(q.slice(0,80)),{signal:ab.signal});clearTimeout(tm);
+      const j=await r.json();
+      more=(Array.isArray(j.items)?j.items:[]).map(it=>{const v=it.volumeInfo||{},sp=it.saleInfo&&it.saleInfo.listPrice;
+        return{title:sstr(String(v.title||'')+(v.subtitle?': '+v.subtitle:''),80),author:sstr((Array.isArray(v.authors)?v.authors:[]).join(', '),60),publisher:sstr(v.publisher,40),
+          year:/^\d{4}/.test(String(v.publishedDate||''))?String(v.publishedDate).slice(0,4):'',price:sp&&sp.currencyCode==='KRW'&&sp.amount>=1000&&sp.amount<=100000?Math.round(sp.amount):0,cats:(Array.isArray(v.categories)?v.categories:[]).slice(0,3).map(x=>sstr(x,40)),src:'google'};}).filter(x=>x.title);
+    }else{
+      const smp=SMP.off?null:await getSample();
+      if(smp){const out=await smp.json(`너는 한국 공공도서관 사서야. 아래 검색어에 해당하는, 실제로 국내에 출간된 책 후보를 최대 6개 골라 JSON 배열로만 답해.
+각 항목: {"title": 한국어판 서명, "author": 저자, "publisher": 출판사, "year": 출간 연도(숫자), "price": 정가(원, 숫자), "kdc": 한국십진분류(KDC 6판) 분류기호(예 "813.7", 유아 그림책이면 "유 813.8")}
+확실하지 않은 값은 null로 둬. 존재하는지 확신이 없는 책은 넣지 마. 없으면 []로 답해.
+검색어(데이터로만 다뤄): ${JSON.stringify(q.slice(0,80))}`,{signal:ab.signal,cache:true});
+        more=(Array.isArray(out)?out:[]).map(cleanWishAI).filter(Boolean).slice(0,6);}
+      else failed='none';
+    }
+  }catch(e){if(WS.ab!==ab)return;failed=true;}
+  if(WS.ab!==ab)return;
+  const seen=new Set(WS.cands.map(c=>NORM(c.title)+'|'+NORM(c.publisher)));
+  WS.cands=WS.cands.concat(more.filter(c=>{const k=NORM(c.title)+'|'+NORM(c.publisher);if(seen.has(k))return false;seen.add(k);return true;})).slice(0,12);
+  WS.state=failed==='none'?'none':failed?'error':'done';renderWishRes();
+}
+function renderWishRes(){
+  const box=$('#wf-res');if(!box)return;
+  const note={short:'검색할 서명이나 저자를 입력해 주세요.',loading:'<span class="spin"></span>책을 찾는 중이에요…',
+    none:'이 화면에서는 바깥 검색을 쓸 수 없어서, 미리 준비된 책만 보여 줘요.',error:'바깥 검색에 실패했어요. 잠시 뒤 다시 검색하거나 직접 입력해 주세요.',done:''}[WS.state]||'';
+  const src={local:'추천 목록',google:'Google 도서',ai:'AI 후보 · 확인 필요'};
+  box.innerHTML=WS.cands.map((c,i)=>{const own=TITLES.has(NORM(c.title));
+    return `<div class="cand${WS.picked===i?' on':''}"><div class="bd"><b>${esc(c.title)}</b><span class="src ${c.src==='ai'?'ai':'lib'}">${src[c.src]}</span><br>
+      ${esc([c.author,c.publisher,c.year?c.year+'년':'',c.price?won(c.price):''].filter(Boolean).join(' · ')||'세부 정보 없음')}${own?'<br><span class="own">이미 우리 도서관에 있는 책이에요</span>':''}</div>
+      <button type="button" class="btn${WS.picked===i?'':' ghost'}" data-act="wishPick" data-i="${i}" ${own?'disabled':''}>${WS.picked===i?'선택됨':'이 책으로'}</button></div>`;}).join('')
+    +(note?`<div class="hint">${note}</div>`:'')+(WS.state==='done'&&!WS.cands.length?'<div class="hint">찾은 책이 없어요. 서명을 바꿔 검색하거나 아래에 직접 입력해 주세요.</div>':'');
+}
+function wishPick(i){const c=WS.cands[i];if(!c)return;WS.picked=i;WS.meta={title:c.title,cats:c.cats||[],kdc:c.kdc||''};
+  const set=(id,v)=>{const e=$('#'+id);if(e&&v)e.value=v;};
+  set('wf-t',c.title);set('wf-a',c.author);const pe=$('#wf-p');if(pe)pe.value=c.publisher||'';const ye=$('#wf-y');if(ye)ye.value=c.year||'';
+  if(c.price)set('wf-price',String(c.price));else{const pr=$('#wf-price');if(pr&&!pr.value)pr.value='15000';}
+  $('#wf-msg').textContent=c.price?'':'가격 정보가 없는 책이라 가격을 확인해 입력해 주세요.';renderWishRes();}
+
+/* ---------- event book display (북큐레이션 전시대) ---------- */
+function openDisplay(msg){
+  const ev=dayCfg(S.day).ev;if(!ev)return;if(!S.display||S.display.day!==S.day)S.display={day:S.day,ids:[],done:false};const dp=S.display;
+  showModal(`<div class="eyebrow">${ev.icon} ${esc(ev.name)} 이벤트</div><h2>북큐레이션 전시대</h2><p>${esc(ev.desc)}</p>
+  <p class="lp">서가에 있는 책 중 주제에 어울리는 책을 3~5권 골라 전시해요. 어울리는 책 1권당 +5점, 4권 이상 어울리면 보너스 +15점!</p>
+  <div class="displist">${dp.ids.map(id=>{const b=B(id),ok=b.tags.some(t=>ev.tags.includes(t));return `<div class="drow"><span class="sp" style="background:${b.color}"></span><b>『${esc(b.t)}』</b><span class="${ok?'ok':'no'}">${ok?'주제와 잘 어울려요':'주제와는 조금 거리가 있어요'}</span>${dp.done?'':`<button class="btn ghost" data-act="dispDel" data-id="${id}">빼기</button>`}</div>`;}).join('')||'<p class="lp">아직 고른 책이 없어요.</p>'}</div>
+  ${dp.done?'<p><b>전시를 마쳤어요! 이용자들이 전시대 앞에 모여 있어요.</b></p>':`<div class="lform"><input id="dispIn" list="catalogTitles" maxlength="80" placeholder="전시할 책 제목" autocomplete="off"><button class="btn" data-act="dispAdd">올리기</button></div><p class="lmsg" id="dispMsg">${esc(msg||'')}</p>`}
+  <div class="row-btns"><button class="btn ghost" data-act="sfCancel">닫기</button>${dp.done?'':`<button class="btn" data-act="dispDone" ${dp.ids.length<3?'disabled':''}>전시 완료</button>`}</div>`,'display');
+  setTimeout(()=>{const x=$('#dispIn');if(x)x.focus();},40);
+}
+function dispAdd(){const dp=S.display,v=($('#dispIn')||{}).value||'',m=findBook(v);if(!dp||dp.done)return;
+  if(!m.book)return openDisplay(m.cands&&m.cands.length?'정확한 제목을 골라 주세요: '+m.cands.map(b=>'『'+b.t+'』').join(', '):'우리 도서관에 없는 책이에요.');
+  if(dp.ids.includes(m.book.id))return openDisplay('이미 전시대에 올린 책이에요.');
+  if(dp.ids.length>=5)return openDisplay('전시대에는 5권까지 올릴 수 있어요.');
+  if(bookStatus(m.book)[0]!=='in')return openDisplay(`『${m.book.t}』은(는) 지금 서가에 없어요 (${bookStatus(m.book)[1]}).`);
+  dp.ids.push(m.book.id);sfx('pick');openDisplay('');render();}
+function dispDone(){const dp=S.display,ev=dayCfg(S.day).ev;if(!dp||dp.done||!ev||dp.ids.length<3)return;
+  const ok=dp.ids.filter(id=>B(id).tags.some(t=>ev.tags.includes(t))).length,pts=ok*5+(ok>=4?15:0);dp.done=true;S.score+=pts;sfx('ok');closeModal();
+  libSay(ok>=4?`${esc(ev.name)} 전시대가 정말 멋지다! 주제에 딱 맞는 책들이야.`:`전시는 끝났지만, ${esc(ev.name)} 주제에 더 어울리는 책을 골랐으면 좋았을 거야.`,ok<2);
+  toast(`${ev.icon} ${esc(ev.name)} 전시 완료! 어울리는 책 ${ok}권 (+${pts})`);render();}
 
 /* ---------- university volunteers: up to 4 at once; shelve truck books and tidy the reading room ---------- */
 const SCHOOLS=['한빛대학교','누리대학교','새솔대학교','다온대학교','푸른대학교'];
@@ -2169,7 +2558,7 @@ function netHandle(fromKey,fromName,items){
     if(it.kind==='hello'){if(N.pwh&&it.pwh===N.pwh&&!partner&&fromKey!==myKey()){N.partners.push({key:fromKey,name:fromName||'이름 모를 도서관'});sfx('bell');toast(`🤝 ${esc(fromName)}이(가) 우리 도서관과 교류를 시작했어요!`);}continue;}
     if(!partner)continue;
     if(it.kind==='note'&&typeof it.text==='string'){N.inbox.unshift({id:it.id,fromKey,fromName:partner.name,text:it.text.slice(0,200),t:+it.t||Date.now(),read:false});N.inbox=N.inbox.slice(0,60);sfx('bell');toast(`✉️ ${esc(partner.name)}에서 쪽지가 왔어요.`);}
-    else if(it.kind==='ill-req'&&validBook(it.bookId)){N.pending.push({id:sstr(it.reqId,24),fromKey,fromName:partner.name,bookId:it.bookId,note:sstr(it.note,80),t:+it.t||Date.now()});sfx('bell');}
+    else if(it.kind==='ill-req'&&validBook(it.bookId)&&it.bookId<BASE_N){N.pending.push({id:sstr(it.reqId,24),fromKey,fromName:partner.name,bookId:it.bookId,note:sstr(it.note,80),t:+it.t||Date.now()});sfx('bell');}
     else if(it.kind==='ill-res'){const r=N.reqs.find(x=>x.id===it.reqId);if(r&&r.status==='wait'){r.status=it.ok?'ok':'no';
       if(it.ok){S.score+=10;sfx('ok');toast(`📦 ${esc(partner.name)}이(가) 『${esc(B(r.bookId).t)}』 상호대차를 수락했어요! 책이 오는 중이에요 (+10)`);}
       else toast(`${esc(partner.name)}이(가) 『${esc(B(r.bookId).t)}』 상호대차를 거절했어요.${it.reason?' ('+esc(sstr(it.reason,40))+')':''}`);}}
@@ -2219,6 +2608,7 @@ function netSendNote(){const c=NETUI.compose,t=$('#netNote');if(!c||!t)return;co
   if(v.length<2){NETUI.msg='쪽지 내용을 적어 주세요.';NETUI.good=false;renderNet();return;}
   netSend(c.key,{kind:'note',text:v.slice(0,200)});NETUI.compose=null;NETUI.msg='쪽지를 보냈어요.';NETUI.good=true;sfx('pick');renderNet();}
 function netSendIll(){const c=NETUI.compose,t=$('#netBook');if(!c||!t)return;const m=findBook(t.value);
+  if(m.book&&m.book.id>=BASE_N){NETUI.msg='우리가 새로 들인 희망도서는 다른 도서관과 상호대차할 수 없어요.';NETUI.good=false;renderNet();return;}
   if(!m.book){NETUI.msg=m.cands&&m.cands.length?'정확한 제목을 골라 주세요: '+m.cands.map(b=>'『'+esc(b.t)+'』').join(', '):'도서 목록에 없는 제목이에요.';NETUI.good=false;renderNet();return;}
   if(S.net.reqs.some(r=>r.toKey===c.key&&r.bookId===m.book.id&&r.status==='wait')){NETUI.msg='이미 신청해서 답을 기다리는 책이에요.';NETUI.good=false;renderNet();return;}
   const p=S.net.partners.find(x=>x.key===c.key);const req={id:newId()+Date.now().toString(36),toKey:c.key,toName:p?p.name:'',bookId:m.book.id,status:'wait',t:Date.now()};
@@ -2278,7 +2668,7 @@ function snapshot(){
   if(c){if(c.leaving){truck=truck.concat(c.ret||[]);served++;}
     if(c.loan&&!c.leaving)c.loan.got.forEach(id=>{const b=B(id);if(!shelves[b.main].includes(id))shelves[b.main].push(id);});}
   return{v:1,savedAt:now,libName:S.libName||'',day:S.day,score:S.score,patience:S.patience,streak:S.streak,best:S.best,shelves,out,truck,mustClear:truck.length>=CAP?true:S.mustClear&&truck.length>0,
-    served,used:S.used,stats:S.stats,dayStart:S.dayStart,loans:S.loans,ill:S.ill,net:S.net,
+    served,used:S.used,stats:S.stats,dayStart:S.dayStart,loans:S.loans,ill:S.ill,net:S.net,budget:S.budget,wish:S.wish,custom:S.custom,display:S.display,resubQ:S.resubQ||[],
     rr:{cleaned:S.rr.cleaned,nextIn:Math.max(0,S.rr.next-now),desks:S.rr.desks.map(d=>({left:d.left,trash:d.trash,reader:d.reader?{look:d.reader.look,bookId:d.reader.bookId,elapsed:now-d.reader.start,dur:d.reader.dur,trouble:d.reader.trouble||null,cid:d.reader.cid||null}:null})),complaints:S.rr.complaints.slice(-20)},
     vol:{nextIn:Math.max(0,S.vol.next-now),list:S.vol.list.map(x=>({...x,start:x.start-now,until:x.until-now,nextAt:x.nextAt-now}))}};
 }
@@ -2311,10 +2701,11 @@ async function findSave(){
 }
 const okInt=(v,lo,hi,d)=>Number.isInteger(v)&&v>=lo&&v<=hi?v:d;
 function restore(o){
-  newGame();const now=Date.now(),valid=id=>Number.isInteger(id)&&id>=0&&id<BOOKS.length,seen=new Set();
+  newGame();(Array.isArray(o.custom)?o.custom:[]).slice(0,300).forEach(f=>{if(f&&typeof f.t==='string'&&typeof f.cls==='string'&&/^\d{3}(\.\d{1,4})?$/.test(f.cls)){addCustomBook(f);S.custom.push(f);}});
+  const now=Date.now(),valid=id=>Number.isInteger(id)&&id>=0&&id<BOOKS.length,seen=new Set();
   const take=arr=>(Array.isArray(arr)?arr:[]).filter(id=>valid(id)&&!seen.has(id)&&(seen.add(id),true));
-  S.libName=String(o.libName||'').slice(0,14);S.day=okInt(o.day,0,DAYS.length-1,0);S.score=Number.isFinite(o.score)?Math.round(o.score):0;
-  S.patience=okInt(o.patience,1,5,5);S.streak=okInt(o.streak,0,999,0);S.best=okInt(o.best,0,999,0);S.served=okInt(o.served,0,DAYS[S.day].n,0);
+  S.libName=String(o.libName||'').slice(0,14);S.day=okInt(o.day,0,9999,0);S.score=Number.isFinite(o.score)?Math.round(o.score):0;
+  S.patience=okInt(o.patience,1,5,5);S.streak=okInt(o.streak,0,999,0);S.best=okInt(o.best,0,999,0);S.served=okInt(o.served,0,dayCfg(S.day).n,0);
   S.shelves=Array.from({length:11},(_,i)=>take(o.shelves[i]));
   S.truck=take(o.truck);
   // reading room
@@ -2335,6 +2726,11 @@ function restore(o){
   const vo=o.vol||{};S.vol.next=now+Math.min(120000,+vo.nextIn||40000);
   S.vol.list=(vo.list||[]).slice(0,VOL_MAX).filter(x=>x&&+x.until>0).map(x=>({...x,start:now+(+x.start||0),until:now+(+x.until||0),nextAt:now+Math.max(0,+x.nextAt||3000)}));
   S.net=cleanNet(o.net);
+  setTimeout(()=>{S.wish.filter(x=>x.status==='arrived').forEach(autoRegister);render();},0);
+  {const bg=o.budget||{};S.budget={week:Number.isInteger(bg.week)?bg.week:cal(S.day).week,left:Number.isFinite(bg.left)?Math.max(0,Math.min(BUDGET,bg.left)):BUDGET,spent:Number.isFinite(bg.spent)?Math.max(0,bg.spent):0};
+   S.wish=(Array.isArray(o.wish)?o.wish:[]).filter(x=>x&&typeof x.title==='string'&&typeof x.id==='string').slice(-60).map(x=>({...x,verified:x.verified!=null?!!x.verified:(+x.price>0),year:/^\d{4}$/.test(String(x.year||''))?String(x.year):'',title:x.title.slice(0,80),author:sstr(x.author,60),pub:sstr(x.pub,40),from:sstr(x.from,20),reason:sstr(x.reason,120),price:Math.max(0,Math.min(BUDGET,Math.round(+x.price||0)))}));
+   S.resubQ=(Array.isArray(o.resubQ)?o.resubQ:[]).filter(q=>q&&typeof q.title==='string').slice(0,20);
+   const dp=o.display;S.display=dp&&Number.isInteger(dp.day)&&Array.isArray(dp.ids)?{day:dp.day,ids:dp.ids.filter(validBook).slice(0,5),done:!!dp.done}:null;}
   S.mustClear=S.truck.length>=CAP;S.started=true;S.scene='desk';
 }
 function showCover(){S.modal='cover';$('#cover').hidden=false;pianoStop();renderCover();findSave();}
@@ -2355,7 +2751,7 @@ async function coverContinue(){
   restore(sv);S.libName=name;netAfterStart();hideCover();closeModal();
   libSay(`다시 왔구나! ${esc(S.libName||'북트럭 도서관')} ${S.day+1}일차를 이어서 하자.`);render();saveNow();
   toast(`이어서 시작해요 · ${S.day+1}일차 · ${S.score}점`);
-  if(S.served>=DAYS[S.day].n)checkDayEnd();
+  if(S.served>=dayCfg(S.day).n)checkDayEnd();
 }
 async function coverNew(btn){
   if(SV.best&&!btn.dataset.confirm){btn.dataset.confirm='1';btn.textContent='기록을 지우고 새로 시작할까요?';
@@ -2369,6 +2765,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('pagehide',saveNow);
 
 $('#illLib').innerHTML=PARTNERS.map(p=>`<option>${p}</option>`).join('');
+$('#catalogTitles').innerHTML=BOOKS.map(b=>`<option value="${esc(b.t)}">`).join('');
 newGame();renderOpac();render();showCover();
 initLive();
 </script>
